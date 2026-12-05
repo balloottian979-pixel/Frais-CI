@@ -636,8 +636,7 @@
                         <option>Yopougon - Songon</option>
                         <option>Plateau - Treichville - Marcory</option>
                         <option>Toute la ville</option>
-                    </select>
-                </div><label class="label" style="text-align:center">Photo</label><img id="photoProfilRond"
+                    </select></div><label class="label" style="text-align:center">Photo</label><img id="photoProfilRond"
                     class="photo-rond" style="display:none">
                 <div id="photoPlaceholder" class="photo-rond"
                     style="display:flex;align-items:center;justify-content:center;color:#999;font-size:13px">Pas de
@@ -871,14 +870,122 @@
         function rechercher(val) {if (!val) {afficherProduits(); return;} let liste = el("listeArticles"); let bas = val.toLowerCase(); let filtres = produitsPublies.filter(function (p) {return (p.titre || "").toLowerCase().includes(bas) || (p.vendeur || "").toLowerCase().includes(bas) || (p.ville || "").toLowerCase().includes(bas) || (p.commune || "").toLowerCase().includes(bas);}); if (!filtres.length) {liste.innerHTML = "<div class='card-blanc'><b>Aucun produit pour : " + val + "</b></div>"; return;} let sauve = produitsPublies; produitsPublies = filtres; afficherProduits(); produitsPublies = sauve;}
         function ouvrirChat() {let c = el("chatIdolAI"); if (c) c.style.display = "block"; afficherHistoriqueIdolAI();}
         function fermerChat() {let c = el("chatIdolAI"); if (c) c.style.display = "none";}
-        function afficherHistoriqueIdolAI() {let box = el("chatMessages"); if (!box) return; let nom = localStorage.getItem("nomIA") || "Boss"; let roles = localStorage.getItem("rolesIA") || ""; let ville = localStorage.getItem("villeIA") || ""; let bonjour = "Bonjour " + nom + ", cest IdolAI, lassistant de Frais-CI. Profil : " + (roles || "") + (ville ? " a " + ville : "") + ". Que veux-tu ?"; if (!historiqueIdolAI.length) {box.innerHTML = "<div class='msg msg-ai'>" + bonjour + "</div>"; return;} let h = "<div class='msg msg-ai'>" + bonjour + "</div>"; historiqueIdolAI.forEach(function (x) {h += "<div class='msg msg-user'>" + x.question + "</div><div class='msg msg-ai'>" + x.reponse + "</div>";}); box.innerHTML = h; box.scrollTop = box.scrollHeight;}
-        function sauvegarderQuestion(q, r) {try {historiqueIdolAI.push({question: q, reponse: r, date: new Date().toLocaleString()}); localStorage.setItem("historiqueIdolAI", JSON.stringify(historiqueIdolAI));} catch (e) { } }
-        // ===== IDOLAI QUI CONNAIT VRAIMENT LES PRODUITS =====
+        // ===== IDOLAI V2 - INTELLIGENT COMME META AI - GRANDE MEMOIRE =====
         function nettoyerTexte(s) {s = (s || "").toLowerCase(); s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return s;}
-        function trouverProduitsParNom(question) {let q = nettoyerTexte(question); q = q.replace("je veux", "").replace("je veut", "").replace("je cherche", "").replace("je voudrais", "").replace("il y a", "").replace("y a", "").replace("il ya", "").replace("combien de", "").replace("des", "").replace("du", "").replace("de la", "").replace("de", "").replace("un sac", "").replace("sac", "").replace("kg", "").replace("kilogramme", "").replace("produits", "").replace("produit", "").replace("disponible", "").replace("disponibles", "").replace("sont", "").replace("est", "").trim(); if (!q) return null; let trouves = produitsPublies.filter(function (p) {let titre = nettoyerTexte(p.titre || ""); return titre.includes(q) || q.includes(titre);}); return {mot: q, liste: trouves};}
-        function formaterVendeur(p, i) {return (i + 1) + ". Vendeur : " + (p.vendeur || "-") + " | Tel : " + (p.tel || "-") + " | Ville : " + (p.ville || "-") + " | Commune : " + (p.commune || "-") + " | Quartier : " + (p.quartier || "-") + " | Stock : " + p.quantite + " " + (p.unite || "Kilogramme") + " | Prix : " + p.prix + " FCFA par " + (p.unite || "Kilogramme") + " | Total : " + (p.total || (p.quantite * p.prix)) + " FCFA | Date : " + (p.date || "-") + " | Latitude : " + (p.loc ? p.loc.lat.toFixed(6) : "-") + " | Longitude : " + (p.loc ? p.loc.lng.toFixed(6) : "-");}
-        function reponseIdolAI(t, original) {let nom = localStorage.getItem("nomIA") || ""; let roles = localStorage.getItem("rolesIA") || ""; let ville = localStorage.getItem("villeIA") || ""; let commune = localStorage.getItem("communeIA") || ""; let quartier = localStorage.getItem("quartierIA") || ""; let qt = nettoyerTexte(t); if (qt.includes("combien") && (qt.includes("produit") || qt.includes("disponible"))) {if (!produitsPublies.length) return "Il y a 0 produit disponible pour le moment sur Frais-CI. Tu veux etre le premier a publier ? Va sur Vendre."; let noms = produitsPublies.map(function (p) {return p.titre;}).join(", "); return "Il y a " + produitsPublies.length + " produits disponibles sur Frais-CI : " + noms + ". Tu veux lequel ? Dis-moi : Je veux tomates, Je veux banane, Je veux sac de riz.";} if (qt.includes("je veux") || qt.includes("je cherche") || qt.includes("je voudrais") || qt.includes("il y a") || qt.includes("y a") || qt.includes("des tomates") || qt.includes("banane") || qt.includes("riz")) {let res = trouverProduitsParNom(t); if (res && res.mot) {let liste = res.liste; if (!liste.length) {if (!produitsPublies.length) return "Il n'y a pas " + res.mot + " pour le moment, et il y a 0 produit sur Frais-CI. Tu veux publier le premier ?"; let dispo = produitsPublies.map(function (p) {return p.titre + " a " + p.prix + " FCFA par " + (p.unite || "Kilogramme") + " a " + p.ville + " par " + p.vendeur;}).join(" | "); return "Il n'y a pas " + res.mot + " pour le moment sur Frais-CI. Mais voici les produits disponibles : " + dispo + ". Tu veux lequel ?";} let texte = "Oui, il y a " + liste.length + " vendeur" + (liste.length > 1 ? "s" : "") + " pour " + res.mot + " sur Frais-CI : "; liste.forEach(function (p, i) {texte += " " + formaterVendeur(p, i) + " ;";}); texte += " Tu veux acheter combien ? Va sur Accueil, clique sur Payer, mets le nombre, puis Payer avec Wave."; return texte;} } if (produitsPublies.length) {let trouveDirect = produitsPublies.filter(function (p) {return nettoyerTexte(p.titre || "").includes(qt) || qt.includes(nettoyerTexte(p.titre || ""));}); if (trouveDirect.length) {let texte = "Il y a " + trouveDirect.length + " vendeur" + (trouveDirect.length > 1 ? "s" : "") + " pour " + trouveDirect[0].titre + " : "; trouveDirect.forEach(function (p, i) {texte += " " + formaterVendeur(p, i) + " ;";}); return texte;} } if (qt.includes("tu t'appelles") || qt.includes("ton nom") || qt.includes("comment tu") || qt.includes("qui es tu")) {return "Moi cest IdolAI, lassistant intelligent de Frais-CI. Je suis la pour aider a acheter, vendre et livrer. Et toi cest " + (nom || "Boss") + ", cest ca ?";} if (qt.includes("frais-ci") || qt.includes("frais ci")) {return "Frais-CI, cest lapplication pour acheter, vendre et livrer des produits frais en Cote dIvoire. Tu peux publier un produit, payer avec Wave, discuter sur WhatsApp, et commander un mobiliste pour la livraison.";} if (qt.includes("profil")) {if (!nom) return "Profil vide pour le moment. Il faut sinscrire."; return "Profil : " + nom + ", Role : " + roles + ", Ville : " + ville + ", Commune : " + commune + ", Quartier : " + quartier + ".";} if (qt.includes("publier") || qt.includes("vendre") || qt.includes("sac")) {return "Pour publier : Va sur Vendre, choisis Par Sac ou Par Kilogramme, mets le nombre, le prix par Sac ou par Kg, le total se calcule tout seul, puis Ville parmi les 201 villes, Commune de cette ville uniquement, Description, Photo, Localisation, puis Publier.";} if (qt.includes("payer") || qt.includes("wave") || qt.includes("acheter")) {return "Pour acheter : Va sur Accueil, clique sur Payer, mets Tu veux acheter combien ?, le montant se calcule, puis Payer avec Wave. Si tu prends tout, le produit disparait pour tout le monde.";} if (qt.includes("mobiliste") || qt.includes("livreur") || qt.includes("livraison")) {return "Mobiliste, cest le livreur. Va sur Mobiliste, choisis un livreur, clique sur Voir les coordonnees, puis Commander pour la livraison, ou Discuter sur WhatsApp.";} if (qt.includes("inscrire") || qt.includes("inscription") || qt.includes("compte")) {return "Pour sinscrire : Nom complet, Numero de telephone, Email, Ville parmi les 201 villes de Cote dIvoire, Commune de cette ville uniquement, Quartier, Photo, Localisation, puis Creer un compte.";} if (qt.includes("ville") || qt.includes("commune")) {return "Frais-CI a les 201 villes de Cote dIvoire. Choisis une ville, et dans Commune tu vois uniquement les communes de cette ville. Exemple : Prikro donne uniquement les communes de Prikro.";} if (qt.includes("bonjour") || qt.includes("salut") || qt.includes("yo")) {return "Bonjour " + (nom || "Boss") + ", cest IdolAI de Frais-CI. Comment aider ? Tu veux acheter, vendre, ou commander un mobiliste ?";} if (qt.includes("merci")) {return "De rien " + (nom || "Boss") + ", cest mon travail. Tu veux que je taide pour autre chose sur Frais-CI ?";} if (!produitsPublies.length) return "Je suis IdolAI de Frais-CI. Il y a 0 produit pour le moment. Tu veux acheter quoi ? Dis-moi : Je veux tomates, Je veux banane."; let dispo2 = produitsPublies.slice(0, 5).map(function (p) {return p.titre + " a " + p.prix + " FCFA a " + p.ville;}).join(", "); return "Je n'ai pas bien compris. Mais voici les produits disponibles : " + dispo2 + ". Dis-moi : Je veux tomates, ou Combien de produits sont disponibles ?";}
-        async function envoyerChat() {let inp = el("inputChat"); if (!inp) return; let texte = inp.value.trim(); if (!texte) return; let box = el("chatMessages"); if (box) box.innerHTML += "<div class='msg msg-user'>" + texte + "</div>"; inp.value = ""; if (SUPABASE_OK) {await chargerProduitsSupabase();} let rep = reponseIdolAI(texte.toLowerCase(), texte); setTimeout(function () {if (box) {box.innerHTML += "<div class='msg msg-ai'>" + rep + "</div>"; box.scrollTop = box.scrollHeight;} sauvegarderQuestion(texte, rep);}, 300);}
+        function getMemoireIdol() {try {return JSON.parse(localStorage.getItem("memoireIdolAI") || "{}") || {};} catch (e) {return {};} }
+        function sauverMemoire(m) {try {localStorage.setItem("memoireIdolAI", JSON.stringify(m));} catch (e) { } }
+        function getContexte() {let m = getMemoireIdol(); if (!m.derniereIntention) m.derniereIntention = ""; if (!m.dernierProduit) m.dernierProduit = ""; if (!m.nbQuestions) m.nbQuestions = 0; return m;}
+        function formaterVendeur(p, i) {return (i + 1) + ". " + (p.vendeur || "-") + " | Tel : " + (p.tel || "-") + " | " + (p.ville || "-") + " - " + (p.commune || "-") + " - " + (p.quartier || "-") + " | " + p.quantite + " " + (p.unite || "Kg") + " a " + p.prix + " FCFA / " + (p.unite || "Kg") + " | Total : " + (p.total || (p.quantite * p.prix)) + " FCFA | " + (p.date || "");}
+        function reponseIdolAI(texteOriginal) {
+            let nom = localStorage.getItem("nomIA") || "Boss";
+            let ville = localStorage.getItem("villeIA") || "";
+            let commune = localStorage.getItem("communeIA") || "";
+            let roles = localStorage.getItem("rolesIA") || "";
+            let mem = getContexte();
+            mem.nbQuestions++;
+            let q = nettoyerTexte(texteOriginal);
+            let rep = "";
+            if (q === "oui" || q === "oui je veux" || q === "ok" || q === "d accord" || q === "dac" || q === "oui je veux publier le premier" || q === "oui je publie le premier") {
+                if (mem.derniereIntention === "publier") {
+                    rep = "Parfait " + nom + " ! On y va ensemble pour publier. Voila les etapes, c'est tres simple : 1. Clique sur le bouton Vendre en haut. 2. Ecris le nom de ton produit, exemple : Tomates. 3. Choisis Par Sac ou Par Kilogramme. 4. Mets le nombre, exemple : 10. 5. Mets le prix pour 1 Sac ou 1 Kg. Le total se calcule tout seul. 6. Choisis ta ville " + (ville || "ex : Prikro") + " et ta commune " + (commune || "") + ". 7. Mets une photo, ta localisation, puis Publier. En 1 minute tout le monde en Cote d'Ivoire va voir ton produit. Tu veux que je t'aide a choisir ton prix ? Dis-moi c'est quoi ton produit.";
+                    sauverMemoire(mem); return rep;
+                }
+                if (mem.derniereIntention === "acheter") {
+                    rep = "Super ! Tu veux acheter " + (mem.dernierProduit || "ce produit") + ". Voila comment faire : Va sur Accueil, trouve le vendeur, clique sur Payer, mets combien tu veux, puis Payer avec Wave. C'est securise, tu payes dans l'application Wave officielle, jamais dans Frais-CI. Tu veux que je te montre les vendeurs de " + (mem.dernierProduit || "ce produit") + " a " + (ville || "ta ville") + " ?";
+                    sauverMemoire(mem); return rep;
+                }
+                if (mem.derniereIntention === "credit") {
+                    rep = "Ok je comprends " + nom + ". Pour le credit, je t'explique honnetement : sur Frais-CI on ne fait pas de credit automatique, on paye avec Wave. MAIS tu peux cliquer sur Discuter sur WhatsApp sur le produit, parler direct avec le vendeur, et lui demander s'il accepte que tu payes en 2 fois. Beaucoup de vendeurs acceptent quand c'est un client serieux de leur ville. Tu veux que je te trouve un vendeur a qui parler sur WhatsApp ?";
+                    sauverMemoire(mem); return rep;
+                }
+                rep = "Oui super ! Dis-moi, tu veux publier un produit, acheter un produit, ou commander un mobiliste pour livrer ? Je t'aide pour les 3.";
+                sauverMemoire(mem); return rep;
+            }
+            if (q.includes("publie") || q.includes("vendre") || q.includes("vente") || q.includes("je veux vendre") || q.includes("mettre mon produit") || q.includes("mettre un produit")) {
+                mem.derniereIntention = "publier";
+                let prod = texteOriginal.toLowerCase().replace("je veux publier", "").replace("je veux publie", "").replace("publier", "").replace("mon produit", "").trim();
+                if (prod && prod.length > 2 && prod !== "mon produit") mem.dernierProduit = prod;
+                sauverMemoire(mem);
+                rep = "Oui " + nom + ", je vais t'aider a publier" + (mem.dernierProduit ? " tes " + mem.dernierProduit : " ton produit") + ", c'est facile et c'est gratuit. Ecoute bien : Tu cliques sur Vendre en haut. Tu mets le nom, tu choisis Par Sac ou Par Kilogramme, tu mets le nombre et le prix. Exemple : 10 sacs de riz a 15000 FCFA le sac = 150000 FCFA total, ca se calcule tout seul. Apres tu choisis ta ville " + (ville || "Prikro") + " et ta commune, tu mets une photo et ta localisation, tu cliques Publier. Et la, tout le monde en Cote d'Ivoire, d'Abidjan a Prikro, va voir ton produit sur un autre telephone. Tu es deja sur Vendre ? Dis-moi c'est quoi ton produit et je te dis quel prix mettre.";
+                return rep;
+            }
+            if (q.includes("credit") || q.includes("a credit") || q.includes("payer apres") || q.includes("je paye apres") || q.includes("dette")) {
+                mem.derniereIntention = "credit"; sauverMemoire(mem);
+                return "Bonne question " + nom + ", je te dis la verite : Frais-CI ne fait pas de credit automatique. On paye avec Wave, c'est plus sur pour le vendeur et pour toi. Mais ne quitte pas Frais-CI pour ca. Voila la solution qui marche : 1. Trouve le produit que tu veux. 2. Clique sur Discuter sur WhatsApp. 3. Dis au vendeur : 'Boss, je suis a " + (ville || "Prikro") + ", je veux ton produit, est-ce que je peux payer en 2 fois ?' Beaucoup de vendeurs disent oui quand tu es serieux. Tu veux que je te trouve un vendeur de confiance a " + (ville || "ta ville") + " ? Dis-moi tu veux credit pour quel produit ?";
+            }
+            if (q.includes("je veux") || q.includes("je cherche") || q.includes("je voudrais") || q.includes("il y a") || q.includes("y a") || q.includes("acheter") || q.includes("disponible")) {
+                let mot = nettoyerTexte(texteOriginal).replace("je veux", "").replace("je cherche", "").replace("je voudrais", "").replace("acheter", "").replace("il y a", "").replace("y a", "").replace("des", "").replace("du", "").replace("de la", "").replace("de", "").replace("sac", "").replace("kg", "").replace("kilogramme", "").replace("produit", "").replace("produits", "").replace("disponible", "").replace("disponibles", "").replace("sont", "").replace("est", "").trim();
+                if (mot && mot.length > 1) {
+                    mem.derniereIntention = "acheter"; mem.dernierProduit = mot; sauverMemoire(mem);
+                    if (!produitsPublies.length) {
+                        return "Pour " + mot + ", pour le moment il n'y a pas encore de vendeur sur Frais-CI, parce que l'application vient de commencer. Mais c'est justement une chance pour toi " + nom + " : si tu publies " + mot + " en premier, tu seras le seul vendeur et tous les acheteurs de " + (ville || "Cote d'Ivoire") + " vont te voir. Tu veux etre le premier a publier " + mot + " ? Je t'explique comment, c'est 1 minute. Sinon dis-moi un autre produit, je verifie.";
+                    }
+                    let trouves = produitsPublies.filter(function (p) {let t = nettoyerTexte(p.titre || ""); return t.includes(mot) || mot.includes(t);});
+                    if (!trouves.length) {
+                        let dispo = produitsPublies.slice(0, 5).map(function (p) {return p.titre + " a " + p.prix + " FCFA a " + p.ville;}).join(", ");
+                        return "Pour " + mot + ", je n'ai pas trouve de vendeur pour le moment. Mais regarde, voici ce qu'il y a deja sur Frais-CI : " + dispo + ". Tu veux un de ceux-la ? Ou tu veux que je t'aide a publier " + mot + " toi-meme pour devenir le premier vendeur ?";
+                    }
+                    let txt = "Oui " + nom + " ! J'ai trouve " + trouves.length + " vendeur" + (trouves.length > 1 ? "s" : "") + " pour " + mot + " : ";
+                    trouves.forEach(function (p, i) {txt += " " + formaterVendeur(p, i) + " ;";});
+                    txt += " Tu veux combien de " + mot + " ? Dis-moi le nombre, je te calcule le total. Et si tu veux, clique sur Payer sur Accueil, ou Discuter sur WhatsApp avec le vendeur.";
+                    return txt;
+                }
+            }
+            if (q.includes("combien") && q.includes("produit")) {
+                if (!produitsPublies.length) return "Pour le moment il y a 0 produit publie, parce qu'on vient de lancer. Mais toi " + nom + ", tu peux etre le premier. Si tu publies aujourd'hui, demain tout le monde va voir ton produit. Tu veux publier quoi ?";
+                let noms = produitsPublies.map(function (p) {return p.titre;}).join(", ");
+                return "Il y a " + produitsPublies.length + " produits sur Frais-CI en ce moment : " + noms + ". Dis-moi lequel tu veux, je te donne tous les vendeurs avec prix, ville, telephone et WhatsApp.";
+            }
+            if (q.includes("payer") || q.includes("wave") || q.includes("paiement") || q.includes("comment payer")) {
+                mem.derniereIntention = "payer"; sauverMemoire(mem);
+                return "Pour payer, c'est simple et securise " + nom + " : Tu vas sur Accueil, tu cliques sur Payer sur le produit, tu mets combien tu veux, le total se calcule, puis tu cliques sur Payer avec Wave. Ca ouvre ton application Wave officielle, tu valides la-bas. Frais-CI ne te demande JAMAIS ton mot de passe Wave, jamais. C'est ca qui prouve que Frais-CI est serieux. Tu veux acheter quel produit ?";
+            }
+            if (q.includes("mobiliste") || q.includes("livreur") || q.includes("livraison") || q.includes("livrer") || q.includes("moto") || q.includes("taxi")) {
+                mem.derniereIntention = "mobiliste"; sauverMemoire(mem);
+                return "Le mobiliste, c'est le livreur de Frais-CI. Tu cliques sur Mobiliste en haut, tu choisis un livreur de " + (ville || "ta ville") + ", tu cliques sur Voir les coordonnees, tu vois son nom, sa moto, sa plaque, son telephone, puis Commander. Il vient chercher ton produit et il livre. C'est plus rapide que d'aller au marche toi-meme. Tu veux que je te trouve un mobiliste a " + (ville || "Prikro") + " ?";
+            }
+            if (q.includes("pourquoi") || q.includes("interet") || q.includes("avantage") || q.includes("rester") || q.includes("quitter") || q.includes("partir") || q.includes("mieux que") || q.includes("marche")) {
+                return "Bonne question " + nom + ", je te dis honnetement pourquoi rester sur Frais-CI : 1. Au marche, tu marches, tu te fatigues, tu ne connais pas le prix avant d'arriver. Ici tu vois le prix, le vendeur, la ville, tout avant de payer. 2. Ton produit est vu dans toute la Cote d'Ivoire, d'Abidjan a Prikro, pas seulement dans ton quartier. 3. Tu payes avec Wave, securise, pas de faux billets. 4. Tu peux parler au vendeur sur WhatsApp avant d'acheter. 5. Tu peux commander un mobiliste pour livrer. Au marche tu n'as pas tout ca. Reste avec nous, publie ton premier produit aujourd'hui, et demain tu vas voir. Tu veux qu'on commence par publier ou par acheter ?";
+            }
+            if (q.includes("qui es tu") || q.includes("tu t'appelles") || q.includes("ton nom") || q.includes("c est quoi frais")) {
+                return "Moi c'est IdolAI, l'agent intelligent de Frais-CI. Je connais tous les produits publies, tous les vendeurs, tous les prix, toutes les villes. Je me souviens de tes questions, de ton profil : tu es " + nom + ", " + roles + ", a " + ville + " " + commune + ". Je suis la pour t'aider a acheter, vendre, et livrer, comme un vrai ami qui connait tout le marche. Pose-moi n'importe quelle question sur Frais-CI, je te reponds.";
+            }
+            if (q.includes("profil") || q.includes("mon nom") || q.includes("je m appelle")) {
+                return "Ton profil " + nom + " : Role : " + roles + ", Ville : " + ville + ", Commune : " + commune + ". Tu as pose " + mem.nbQuestions + " questions a IdolAI, je m'en souviens. Tu veux changer quelque chose sur ton profil ?";
+            }
+            if (q.includes("bonjour") || q.includes("salut") || q.includes("yo") || q.includes("coucou")) {
+                return "Bonjour " + nom + " ! Content de te revoir. Tu es a " + (ville || "Prikro") + ", tu es " + roles + ". Aujourd'hui tu veux quoi ? Publier un produit, acheter quelque chose, ou commander un mobiliste ? Dis-moi, je m'en occupe.";
+            }
+            if (q.includes("merci")) return "De rien " + nom + ", c'est mon travail. Je suis la pour toi. Tu veux que je t'aide pour autre chose ? Publier, acheter, ou livrer ?";
+            if (q.includes("au revoir") || q.includes("bye")) return "A bientot " + nom + " ! N'oublie pas, ton produit peut etre vu par toute la Cote d'Ivoire si tu publies aujourd'hui. Reviens vite, je me souviendrai de toi.";
+            if (q.includes("aide") || q.includes("aider") || q.includes("comment ca marche") || q.includes("comment faire")) {
+                return "Je t'aide " + nom + ", pas de probleme. Sur Frais-CI il y a 3 choses : 1. Publier : clique sur Vendre, mets ton produit, ton prix, ta ville. 2. Acheter : va sur Accueil, clique sur Payer, paye avec Wave. 3. Livrer : clique sur Mobiliste, choisis un livreur. Dis-moi laquelle des 3 tu veux faire maintenant, je te guide pas a pas.";
+            }
+            if (!produitsPublies.length) {
+                return "Je t'ai compris " + nom + ". Tu m'as dit : '" + texteOriginal + "'. Pour le moment il n'y a pas encore de produit publie, mais je me souviens de ta question. Si tu veux, on peut etre les premiers : dis-moi 'Je veux publier tomates' ou 'Je veux acheter banane', et je te guide. Ou dis-moi 'Pourquoi rester sur Frais-CI', je t'explique.";
+            }
+            let dispo2 = produitsPublies.slice(0, 5).map(function (p) {return p.titre + " a " + p.prix + " FCFA a " + p.ville;}).join(", ");
+            return "Je t'ai compris " + nom + ". Tu m'as dit : '" + texteOriginal + "'. Je n'ai pas trouve exactement ca, mais voici ce qu'il y a sur Frais-CI : " + dispo2 + ". Dis-moi : 'Je veux publier' si tu veux vendre, ou 'Je veux acheter [nom du produit]' si tu veux acheter. Je me souviens de tout ce que tu me dis.";
+        }
+        function afficherHistoriqueIdolAI() {
+            let box = el("chatMessages"); if (!box) return;
+            let nom = localStorage.getItem("nomIA") || "Boss";
+            let bonjour = "Bonjour " + nom + ", c'est IdolAI, l'agent intelligent de Frais-CI. Je connais tous les produits, tous les vendeurs, tous les prix. Je me souviens de tes questions. Que veux-tu faire aujourd'hui ? Publier, acheter, ou livrer ?";
+            if (!historiqueIdolAI.length) {box.innerHTML = "<div class='msg msg-ai'>" + bonjour + "</div>"; return;}
+            let h = "<div class='msg msg-ai'>" + bonjour + "</div>";
+            historiqueIdolAI.slice(-50).forEach(function (x) {h += "<div class='msg msg-user'>" + x.question + "</div><div class='msg msg-ai'>" + x.reponse + "</div>";});
+            box.innerHTML = h; box.scrollTop = box.scrollHeight;
+        }
+        function sauvegarderQuestion(q, r) {try {historiqueIdolAI.push({question: q, reponse: r, date: new Date().toLocaleString()}); if (historiqueIdolAI.length > 200) historiqueIdolAI = historiqueIdolAI.slice(-200); localStorage.setItem("historiqueIdolAI", JSON.stringify(historiqueIdolAI));} catch (e) { } }
+        async function envoyerChat() {
+            let inp = el("inputChat"); if (!inp) return;
+            let texte = inp.value.trim(); if (!texte) return;
+            let box = el("chatMessages"); if (box) box.innerHTML += "<div class='msg msg-user'>" + texte + "</div>";
+            inp.value = "";
+            if (SUPABASE_OK) {try {await chargerProduitsSupabase();} catch (e) { } }
+            let rep = reponseIdolAI(texte);
+            setTimeout(function () {if (box) {box.innerHTML += "<div class='msg msg-ai'>" + rep + "</div>"; box.scrollTop = box.scrollHeight;} sauvegarderQuestion(texte, rep);}, 250);
+        }
         if (el("inputChat")) el("inputChat").addEventListener("keypress", function (e) {if (e.key === "Enter") envoyerChat();});
         remplirVilles();
         mettreAJourVisibiliteConnexion();
