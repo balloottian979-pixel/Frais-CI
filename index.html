@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frais-CI</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f4;
+            color: #222
+        }
+
+        header {
+            background: transparent;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            box-shadow: none
+        }
+
+        .logo-wrap {
+            text-align: left;
+            line-height: 1;
+            cursor: pointer
+        }
+
+        .logo-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            display: block;
+            margin: 0 auto;
+            background: #fff
+        }
+
+        .logo-img-petit {
+            width: 60px;
+            height: 60px;
+            border: 2px solid #00a651
+        }
+
+        .logo-nom {
+            font-size: 32px;
+            font-weight: 900;
+            margin-top: 8px;
+            color: #00a651
+        }
+
+        .logo-nom-petit {
+            font-size: 20px;
+            color: #00a651;
+            font-weight: 900
+        }
+
+        .profil-droite {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer
+        }
+
+        .profil-droite img {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            border: 3px solid #00a651;
+            object-fit: cover
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold
+        }
+
+        .btn-vert {
+            background: #00a651;
+            color: #fff;
+            padding: 12px;
+            width: 100%;
+            font-size: 14px
+        }
+
+        .btn-haut {
+            background: #d9f2e3;
+            color: #0a5c2e;
+            padding: 10px 12px;
+            font-size: 13px;
+            border: 1px solid #a8e0bd;
+            white-space: nowrap
+        }
+
+        .btn-loc {
+            background: #e8f5e9;
+            color: #1b5e20;
+            border: 1px solid #00a651;
+            padding: 12px;
+            width: 100%
+        }
+
+        .btn-import {
+            background: #eef2ee;
+            color: #333;
+            padding: 12px;
+            width: 100%
+        }
+
+        .btn-gris {
+            background: #eee;
+            color: #333;
+            padding: 10px 14px
+        }
+
+        .btn-rouge {
+            background: #ff4444;
+            color: #fff;
+            padding: 10px;
+            width: 100%
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+            padding: 11px;
+            width: 100%;
+            font-size: 14px
+        }
+
+        .btn-supprimer {
+            background: #fff;
+            color: #ff4444;
+            border: 1px solid #ff4444;
+            padding: 9px;
+            width: 100%;
+            font-size: 13px;
+            margin-top: 6px
+        }
+
+        .btn-commander-mobiliste {
+            background: #ff6a00;
+            color: #fff;
+            padding: 11px;
+            width: 100%;
+            font-size: 14px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 8px 0;
+            border: 1px solid #e2e2e2;
+            border-radius: 12px;
+            background: #f7f7f7;
+            font-size: 14px;
+            outline: none
+        }
+
+        input:focus {
+            border-color: #00a651;
+            background: #fff
+        }
+
+        .label {
+            font-weight: bold;
+            font-size: 13px;
+            margin-top: 12px;
+            display: block
+        }
+
+        .card {
+            background: #fff8e1;
+            border-radius: 18px;
+            padding: 16px;
+            margin: 12px
+        }
+
+        .card-blanc {
+            background: #fff;
+            border-radius: 18px;
+            padding: 16px;
+            margin: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .05)
+        }
+
+        .page {
+            display: none
+        }
+
+        .page.active {
+            display: block
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin: 10px 0
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            background: #f0f0f0
+        }
+
+        .tab.active {
+            background: #00a651;
+            color: #fff
+        }
+
+        .top-nav {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 10px 12px;
+            background: transparent;
+            box-shadow: none
+        }
+
+        .cache-avant-connexion {
+            display: none !important
+        }
+
+        #fenetreProfil {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, .5);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 70px
+        }
+
+        #fenetreProfil .contenu {
+            background: #fff;
+            width: 92%;
+            max-width: 400px;
+            border-radius: 18px;
+            padding: 18px
+        }
+
+        #agentIdolAI {
+            position: fixed;
+            bottom: 20px;
+            right: 12px;
+            z-index: 9998;
+            background: #00a651;
+            color: #fff;
+            padding: 14px 16px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 14px
+        }
+
+        #chatIdolAI {
+            position: fixed;
+            bottom: 75px;
+            right: 12px;
+            width: 320px;
+            max-width: 92vw;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .3);
+            z-index: 9999;
+            display: none;
+            overflow: hidden
+        }
+
+        #chatMessages {
+            height: 280px;
+            overflow-y: auto;
+            padding: 12px;
+            font-size: 13px
+        }
+
+        .msg {
+            padding: 8px 10px;
+            border-radius: 12px;
+            margin-bottom: 8px
+        }
+
+        .msg-ai {
+            background: #f0f0f0
+        }
+
+        .msg-user {
+            background: #00a651;
+            color: #fff;
+            text-align: right
+        }
+
+        .loc-box {
+            background: #e8f5e9;
+            border: 1px solid #00a651;
+            border-radius: 12px;
+            padding: 10px;
+            font-size: 13px;
+            margin: 8px 0;
+            display: none
+        }
+
+        .photo-rond {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid #00a651;
+            object-fit: cover;
+            display: block;
+            margin: 10px auto;
+            background: #eee
+        }
+
+        .photo-rond-petit {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 3px solid #00a651;
+            object-fit: cover
+        }
+
+        .check-ligne {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0
+        }
+
+        .check-ligne input {
+            width: 20px;
+            height: 20px;
+            margin: 0
+        }
+
+        .tel-wrap {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .tel-prefix {
+            background: #f0f0f0;
+            padding: 13px;
+            border-radius: 12px;
+            font-weight: bold
+        }
+
+        #splash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #fff;
+            z-index: 5000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center
+        }
+
+        #barreFond {
+            width: 80%;
+            max-width: 320px;
+            height: 16px;
+            background: #e0e0e0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 20px
+        }
+
+        #barreRemplissage {
+            height: 100%;
+            width: 0%;
+            background: #00a651
+        }
+
+        #pourcent {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #00a651;
+            font-size: 18px
+        }
+
+        #listeArticles {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            padding: 0 8px
+        }
+
+        .carte-produit {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+            display: flex;
+            flex-direction: column
+        }
+
+        .carte-produit .photo-carre {
+            width: 100%;
+            height: 90px;
+            object-fit: cover;
+            background: #eee
+        }
+
+        .carte-produit .infos {
+            padding: 8px
+        }
+
+        .carte-produit .prix {
+            color: #00a651;
+            font-weight: 900;
+            font-size: 13px
+        }
+
+        .carte-produit .coord {
+            font-size: 11px;
+            color: #555;
+            line-height: 1.4
+        }
+
+        .carte-mobiliste {
+            background: #fff;
+            border-radius: 16px;
+            padding: 14px;
+            margin: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .06)
+        }
+
+        .point-vert {
+            width: 10px;
+            height: 10px;
+            background: #00c853;
+            border-radius: 50%;
+            display: inline-block
+        }
+
+        #fenetreLogo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, .85);
+            z-index: 4000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px
+        }
+
+        #fenetreLogo img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #fff
+        }
+
+        .total-box {
+            background: #e8f5e9;
+            border: 1px solid #00a651;
+            border-radius: 12px;
+            padding: 12px;
+            font-weight: 900;
+            color: #00a651;
+            text-align: center;
+            font-size: 16px;
+            margin: 10px 0
+        }
+
+        @media (max-width:480px) {
+            #listeArticles {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px
+            }
+
+            .carte-produit .photo-carre {
+                height: 70px
+            }
+
+            #chatIdolAI {
+                right: 8px;
+                left: 8px;
+                width: auto
+            }
+        }
+
+        @media (min-width:600px) {
+            #listeArticles {
+                grid-template-columns: repeat(4, 1fr)
+            }
+
+            .card,
+            .card-blanc {
+                max-width: 900px;
+                margin-left: auto;
+                margin-right: auto
+            }
+        }
+
+        @media (min-width:900px) {
+            body {
+                max-width: 1000px;
+                margin: 0 auto
+            }
+
+            #listeArticles {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 10px
+            }
+
+            .carte-produit .photo-carre {
+                height: 110px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="splash">
+        <div class="logo-wrap" onclick="ouvrirLogoGrand()" style="text-align:center"><img src="logo.png"
+                class="logo-img" alt="Logo Frais-CI">
+            <div class="logo-nom">Frais-CI</div>
+        </div>
+        <div id="barreFond">
+            <div id="barreRemplissage"></div>
+        </div>
+        <div id="pourcent">0%</div>
+    </div>
+    <header id="headerPrincipal" class="cache-avant-connexion">
+        <div class="logo-wrap" onclick="ouvrirLogoGrand()"><img src="logo.png" class="logo-img logo-img-petit"
+                alt="Logo Frais-CI" style="margin:0">
+            <div class="logo-nom logo-nom-petit" style="margin-top:4px">Frais-CI</div>
+        </div>
+        <div id="headerProfil">
+            <div class="profil-droite" onclick="ouvrirProfil()"><img id="photoHeader" src="" alt="Photo"
+                    style="display:none">
+                <div id="photoHeaderVide"
+                    style="width:62px;height:62px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;color:#999;font-size:12px">
+                    Profil</div>
+                <div id="nomSousProfil" style="font-size:13px;font-weight:bold;color:#333;margin-top:4px">Profil</div>
+            </div>
+        </div>
+    </header>
+    <div id="topNav" class="top-nav cache-avant-connexion"><button class="btn-haut"
+            onclick="showPage('pageAccueil')">Accueil</button><button class="btn-haut"
+            onclick="showPage('pageBoutique')">Panier <span id="nombrePanier">0</span></button><button class="btn-haut"
+            onclick="showPage('pageVendre')">Vendre</button><button class="btn-haut"
+            onclick="showPage('pageMobilistes')">Mobiliste</button><button class="btn-haut"
+            onclick="showPage('pageCommandes')">Commandes</button><button class="btn-haut"
+            onclick="showPage('pageNotif')">Notifications</button></div>
+    <div id="fenetreLogo" onclick="fermerLogoGrand()"><img src="logo.png" alt="Logo Frais-CI en grand">
+        <div style="color:#fff;font-size:28px;font-weight:900;margin-top:12px">Frais-CI</div>
+        <div style="color:#fff;font-size:13px;margin-top:6px">Cliquer pour fermer</div>
+    </div>
+    <div id="agentIdolAI" class="cache-avant-connexion" onclick="ouvrirChat()">IdolAI</div>
+    <div id="chatIdolAI">
+        <div style="background:#00a651;color:#fff;padding:12px;font-weight:bold">IdolAI <span
+                style="float:right;cursor:pointer" onclick="fermerChat()">X</span></div>
+        <div id="chatMessages"></div>
+        <div style="display:flex;padding:8px;gap:5px"><input id="inputChat" placeholder="Ecrire ici..."><button
+                class="btn-vert" style="width:80px" onclick="envoyerChat()">Envoyer</button></div>
+    </div>
+    <div id="pageAuth" class="page active">
+        <div class="card">
+            <div class="logo-wrap" style="margin-bottom:10px;text-align:center" onclick="ouvrirLogoGrand()"><img
+                    src="logo.png" class="logo-img" style="width:100px;height:100px" alt="Logo Frais-CI">
+                <div class="logo-nom">Frais-CI</div>
+            </div>
+            <div style="text-align:center">
+                <h2 style="color:#00a651;margin:0">Bienvenue sur Frais-CI</h2>
+                <p style="color:#666;font-size:13px">Acheter, vendre, livrer.</p>
+            </div>
+            <div class="tabs"><button id="btnInscription" class="tab active"
+                    onclick="basculerAuth('inscription')">Inscription</button><button id="btnConnexion" class="tab"
+                    onclick="basculerAuth('connexion')">Connexion</button></div>
+            <div id="formInscription">
+                <h3>Creer un compte</h3><label class="label">Nom complet</label><input id="nomIns"
+                    placeholder="Ballo Ottian"><label class="label">Numero de telephone</label>
+                <div class="tel-wrap"><span class="tel-prefix">+225</span><input id="telIns" type="tel"
+                        placeholder="0769334117"></div><label class="label">Email</label><input id="emailIns"
+                    type="email" placeholder="exemple@gmail.com"><label class="label">Choisir : il est possible de
+                    cocher les 3 en meme temps</label>
+                <div class="check-ligne"><input type="checkbox" id="chkAcheteur" checked><span>Acheteur : Acheter</span>
+                </div>
+                <div class="check-ligne"><input type="checkbox" id="chkVendeur"><span>Vendeur : Vendre</span></div>
+                <div class="check-ligne"><input type="checkbox" id="chkMobiliste"><span>Mobiliste : Livrer</span></div>
+                <label class="label">Ville</label><select id="insVille" onchange="majCommunes()">
+                    <option value="">Choisir la ville</option>
+                </select><label class="label">Commune</label><select id="insCommune">
+                    <option value="">Choisir dabord la ville</option>
+                </select><label class="label">Quartier</label><input id="insQuartier" placeholder="Perefolo">
+                <div id="champsMobiliste"
+                    style="display:none;border:1px solid #00a651;border-radius:12px;padding:12px;margin-top:10px">
+                    <b>Informations Mobiliste / Livreur</b><label class="label">Type de vehicule</label><select
+                        id="typeVehicule">
+                        <option value="">Choisir le vehicule</option>
+                        <option>Moto</option>
+                        <option>Tricycle</option>
+                        <option>Cargo</option>
+                        <option>Gros Camion</option>
+                        <option>Kia</option>
+                        <option>Voiture</option>
+                        <option>Autre</option>
+                    </select><label class="label">Marque / Modele du vehicule</label><input id="motoMobiliste"
+                        placeholder="KTM, Apache, Kia Bongo"><label class="label">Plaque dimmatriculation</label><input
+                        id="plaqueMobiliste" placeholder="1234 AB 01"><label class="label">Numero de
+                        permis</label><input id="permisMobiliste" placeholder="Numero de permis"><label
+                        class="label">Zone de livraison</label><select id="zoneMobiliste">
+                        <option value="">Choisir la zone</option>
+                        <option>Abidjan Nord</option>
+                        <option>Abidjan Sud</option>
+                        <option>Cocody - Bingerville</option>
+                        <option>Yopougon - Songon</option>
+                        <option>Plateau - Treichville - Marcory</option>
+                        <option>Toute la ville</option>
+                    </select>
+                </div><label class="label" style="text-align:center">Photo</label><img id="photoProfilRond"
+                    class="photo-rond" style="display:none">
+                <div id="photoPlaceholder" class="photo-rond"
+                    style="display:flex;align-items:center;justify-content:center;color:#999;font-size:13px">Pas de
+                    photo</div>
+                <div style="display:flex;gap:8px"><button class="btn-import" type="button"
+                        onclick="document.getElementById('inputImporter').click()">Importer</button><button
+                        class="btn-import" type="button"
+                        onclick="document.getElementById('inputPrendre').click()">Prendre</button></div><input
+                    type="file" id="inputImporter" accept="image/*" style="display:none"
+                    onchange="appliquerPhotoProfil(this)"><input type="file" id="inputPrendre" accept="image/*"
+                    capture="environment" style="display:none" onchange="appliquerPhotoProfil(this)"><button
+                    class="btn-loc" type="button" onclick="utiliserLocalisationInscription()"
+                    style="margin-top:12px">Prendre la localisation (Obligatoire)</button>
+                <div id="locInsBox" class="loc-box"></div><label class="label">Latitude</label><input id="latIns"
+                    readonly placeholder="5.345870"><label class="label">Longitude</label><input id="lngIns" readonly
+                    placeholder="-4.079245"><button id="btnCreerCompte" class="btn-vert" style="margin-top:12px"
+                    onclick="creerCompte()">Creer un compte</button>
+            </div>
+            <div id="formConnexion" style="display:none"><label class="label">Email</label><input id="emailCon"
+                    type="email" placeholder="exemple@gmail.com"><label class="label">Numero de telephone</label>
+                <div class="tel-wrap"><span class="tel-prefix">+225</span><input id="telCon" type="tel"
+                        placeholder="0769334117"></div><button id="btnSeConnecter" class="btn-vert"
+                    onclick="seConnecter()">Se connecter</button>
+            </div>
+        </div>
+    </div>
+    <div id="pageAccueil" class="page">
+        <div class="card-blanc"><input placeholder="Rechercher un produit, un vendeur..."
+                onkeyup="rechercher(this.value)">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn-gris"
+                    onclick="filtrerCat('Tout')">Tout</button><button class="btn-gris"
+                    onclick="filtrerCat('Legumes')">Legumes</button><button class="btn-gris"
+                    onclick="filtrerCat('Fruits')">Fruits</button><button class="btn-gris"
+                    onclick="filtrerCat('Vivrier')">Vivrier</button><button class="btn-gris"
+                    onclick="filtrerCat('Viandes')">Viandes</button></div>
+            <p><b>Produits : <span id="totalProduits">0</span> | Stock : <span id="stockRestant">0</span> | Commandes :
+                    <span id="totalCommandesAccueil">0</span> | Panier : <span id="totalPanierAccueil">0 FCFA</span></b>
+            </p>
+            <p id="statutSupabase" style="font-size:12px;color:#00a651"><b>Produits de toute la Cote d'Ivoire, meme ceux
+                    de Prikro, visibles pour tout le monde.</b></p>
+        </div>
+        <h3 style="padding:0 12px">Produits frais du jour</h3>
+        <div id="listeArticles"></div>
+    </div>
+    <div id="pageVendre" class="page">
+        <div class="card-blanc">
+            <h3>Publier un produit</h3><label class="label">Nom du produit</label><input id="titreProduit"
+                placeholder="Tomates..."><label class="label">Choisir : Par Sac ou Par Kilogramme</label><select
+                id="uniteProduit" onchange="majLabelUnite()">
+                <option value="Kilogramme">Par Kilogramme</option>
+                <option value="Sac">Par Sac</option>
+            </select><label class="label" id="labelQuantite">Nombre de Kilogramme</label><input id="quantiteProduit"
+                type="number" placeholder="50" oninput="calculerTotalPublication()"><label class="label"
+                id="labelPrix">Prix par Kilogramme en FCFA</label><input id="prixProduit" type="number"
+                placeholder="1500" oninput="calculerTotalPublication()">
+            <div id="totalPubBox" class="total-box">Total : 0 FCFA</div><label class="label">Ville</label><select
+                id="villeProduit" onchange="majCommunesProduit()">
+                <option value="">Choisir la ville</option>
+            </select><label class="label">Commune</label><select id="communeProduit">
+                <option value="">Choisir dabord la ville</option>
+            </select><label class="label">Description</label><textarea id="descProduit"
+                placeholder="Decrire le produit..."></textarea><label class="label" style="text-align:center">Photo du
+                produit</label><img id="photoProduitRond" class="photo-rond" style="display:none">
+            <div id="photoProduitPlaceholder" class="photo-rond"
+                style="display:flex;align-items:center;justify-content:center;color:#999">Pas de photo</div>
+            <div style="display:flex;gap:8px"><button class="btn-import" type="button"
+                    onclick="document.getElementById('inputImporterProduit').click()">Importer</button><button
+                    class="btn-import" type="button"
+                    onclick="document.getElementById('inputPrendreProduit').click()">Prendre</button></div><input
+                type="file" id="inputImporterProduit" accept="image/*" style="display:none"
+                onchange="appliquerPhotoProduit(this)"><input type="file" id="inputPrendreProduit" accept="image/*"
+                capture="environment" style="display:none" onchange="appliquerPhotoProduit(this)"><label
+                class="label">Localisation du produit</label><button class="btn-loc" type="button"
+                onclick="utiliserLocalisationPublication()">Prendre la localisation (Obligatoire)</button>
+            <div id="locPubBox" class="loc-box"></div><label class="label">Latitude</label><input id="latPub" readonly
+                placeholder="5.345870"><label class="label">Longitude</label><input id="lngPub" readonly
+                placeholder="-4.079245"><button id="btnPublier" class="btn-vert"
+                onclick="publierCommande()">Publier</button>
+        </div>
+    </div>
+    <div id="pageBoutique" class="page">
+        <div class="card-blanc">
+            <h3>Panier</h3>
+            <div id="contenuPanier">Panier vide pour le moment.</div>
+            <hr><b>Total : <span id="totalPanier">0</span> FCFA</b>
+        </div>
+    </div>
+    <div id="pageCommandes" class="page">
+        <div class="card-blanc">
+            <h3>Commandes</h3>
+            <div id="listeCommandes">Aucune commande pour le moment.</div>
+            <p><b>Total commandes : <span id="totalCommandes">0</span></b></p><button class="btn-vert"
+                onclick="showPage('pageMobilistes')">Voir les mobilistes pour la livraison</button>
+        </div>
+    </div>
+    <div id="pageMobilistes" class="page">
+        <div class="card-blanc">
+            <h3>Mobilistes en ligne</h3>
+            <div id="listeMobilistes"></div>
+        </div>
+    </div>
+    <div id="fenetreMobiliste"
+        style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:3000;display:none;justify-content:center;align-items:flex-start;padding-top:60px">
+        <div style="background:#fff;width:92%;max-width:420px;border-radius:18px;padding:18px">
+            <h3 style="text-align:center;margin:0">Profil Mobiliste</h3>
+            <div id="detailMobiliste"></div><button class="btn-commander-mobiliste"
+                onclick="commanderMobilisteActuel()">Commander ce mobiliste pour la livraison</button><button
+                class="btn-whatsapp" style="margin-top:8px" onclick="whatsappMobilisteActuel()">Discuter sur
+                WhatsApp</button><button class="btn-gris" style="width:100%;padding:12px;margin-top:8px"
+                onclick="fermerFenetreMobiliste()">Fermer</button>
+        </div>
+    </div>
+    <div id="pageNotif" class="page">
+        <div class="card-blanc">
+            <h3>Notifications</h3>
+            <div id="listeNotifs">
+                <p>Aucune notification.</p>
+            </div><button class="btn-vert" onclick="retourAccueil()">Retour</button>
+        </div>
+    </div>
+    <div id="fenetrePaiement"
+        style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:3000;display:none;justify-content:center;align-items:flex-end">
+        <div style="background:#fff;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:20px">
+            <h3 style="text-align:center;margin:0">Payer avec Wave</h3>
+            <p style="text-align:center;color:#888;font-size:13px">Le numero du vendeur est deja selectionne</p><label
+                class="label">Produit</label><input id="payProduit" readonly><label class="label">Vendeur</label><input
+                id="payVendeur" readonly><label class="label">Numero du vendeur</label>
+            <div style="display:flex;gap:8px"><span
+                    style="background:#00a651;color:#fff;padding:13px;border-radius:12px;font-weight:bold">+225</span><input
+                    id="payTelVendeur" readonly style="background:#e8f5e9;border:1px solid #00a651;font-weight:bold">
+            </div><label class="label">Stock disponible</label><input id="payStock" readonly><label class="label">Tu
+                veux acheter combien ?</label><input id="payQuantite" type="number" value="1" min="1"
+                oninput="calculerTotalAchat()"><label class="label">Numero acheteur</label><input id="payTelAcheteur"
+                readonly><label class="label">Montant a payer</label><input id="payMontant" readonly
+                style="font-size:18px;font-weight:bold;color:#00a651;text-align:center"><label class="label">Appareil
+                detecte</label><input id="payAppareil" readonly><button id="btnOuvrirWave" class="btn-vert"
+                onclick="ouvrirWaveAvecNumero()" style="margin-top:12px">Ouvrir Wave et Payer</button><button
+                class="btn-gris" style="width:100%;padding:12px;margin-top:8px"
+                onclick="fermerFenetrePaiement()">Annuler</button>
+        </div>
+    </div>
+    <div id="fenetreProfil">
+        <div class="contenu">
+            <div style="text-align:center"><img id="photoProfilDansFenetre" class="photo-rond-petit"
+                    style="display:none">
+                <p id="profilNom">Nom : -</p>
+            </div>
+            <p id="profilEmail">Email : -</p>
+            <p id="profilTel">Tel : -</p>
+            <p id="profilRole">Role : -</p>
+            <p id="profilVille">Ville : -</p>
+            <p id="profilCommune">Commune : -</p>
+            <p id="profilQuartier">Quartier : -</p>
+            <p id="profilLoc">Localisation : -</p>
+            <p id="profilVehicule" style="display:none">Vehicule : -</p><button class="btn-vert"
+                onclick="fermerProfil()">Retour</button><br><br><button class="btn-rouge" onclick="seDeconnecter()">Se
+                deconnecter</button>
+        </div>
+    </div>
+    <script>
+        // ===== SUPABASE - METTRE LES 2 CLES ICI =====
+        const SUPABASE_URL = "TON_URL_SUPABASE";
+        const SUPABASE_KEY = "TON_CLE_ANON_SUPABASE";
+        const SUPABASE_OK = SUPABASE_URL.indexOf("TON_URL") === -1 && SUPABASE_URL.indexOf("http") === 0;
+        function supabaseHeaders() {return {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=representation"};}
+        async function chargerProduitsSupabase() {if (!SUPABASE_OK) return false; try {let r = await fetch(SUPABASE_URL + "/rest/v1/produits?select=*&order=created_at.desc", {headers: supabaseHeaders()}); if (!r.ok) return false; let data = await r.json(); produitsPublies = data.map(function (p) {return {idSupabase: p.id, titre: p.titre, unite: p.unite, quantite: parseFloat(p.quantite), prix: parseFloat(p.prix), total: parseFloat(p.total), ville: p.ville, commune: p.commune, quartier: p.quartier, vendeur: p.vendeur, tel: p.tel, desc: p.description, loc: (p.lat != null ? {lat: parseFloat(p.lat), lng: parseFloat(p.lng)} : null), photo: p.photo || "", date: p.date};}); localStorage.setItem("produitsFraisCI", JSON.stringify(produitsPublies)); return true;} catch (e) {return false;} }
+        async function publierSurSupabase(nouveau) {if (!SUPABASE_OK) return null; try {let body = {titre: nouveau.titre, unite: nouveau.unite, quantite: nouveau.quantite, prix: nouveau.prix, total: nouveau.total, ville: nouveau.ville, commune: nouveau.commune, quartier: nouveau.quartier, vendeur: nouveau.vendeur, tel: nouveau.tel, description: nouveau.desc, lat: nouveau.loc ? nouveau.loc.lat : null, lng: nouveau.loc ? nouveau.loc.lng : null, photo: "", date: nouveau.date}; let r = await fetch(SUPABASE_URL + "/rest/v1/produits", {method: "POST", headers: supabaseHeaders(), body: JSON.stringify(body)}); if (!r.ok) return null; let data = await r.json(); return data && data[0] ? data[0].id : null;} catch (e) {return null;} }
+        async function majStockSupabase(p, reste) {if (!SUPABASE_OK || !p.idSupabase) return; try {if (reste <= 0) {await fetch(SUPABASE_URL + "/rest/v1/produits?id=eq." + p.idSupabase, {method: "DELETE", headers: supabaseHeaders()});} else {await fetch(SUPABASE_URL + "/rest/v1/produits?id=eq." + p.idSupabase, {method: "PATCH", headers: supabaseHeaders(), body: JSON.stringify({quantite: reste, total: reste * p.prix})});} } catch (e) { } }
+        async function supprimerSurSupabase(p) {if (!SUPABASE_OK || !p.idSupabase) return; try {await fetch(SUPABASE_URL + "/rest/v1/produits?id=eq." + p.idSupabase, {method: "DELETE", headers: supabaseHeaders()});} catch (e) { } }
+        let produitAPayer = null; let produitAPayerIndex = -1; let mobilisteActuel = null;
+        function ouvrirLogoGrand() {document.getElementById("fenetreLogo").style.display = "flex";}
+        function fermerLogoGrand() {document.getElementById("fenetreLogo").style.display = "none";}
+        function detecterAppareil() {let ua = navigator.userAgent || ""; let estIPhone = /iPad|iPhone|iPod/.test(ua) && !window.MSStream; let estAndroid = /Android/.test(ua); if (estIPhone) return "iPhone"; if (estAndroid) return "Android"; return "Ordinateur";}
+        function nettoyerTelPourWhatsApp(tel) {if (!tel) return ""; let propre = tel.replace(/\D/g, ""); if (propre.startsWith("0")) propre = "225" + propre.substring(1); if (!propre.startsWith("225")) propre = "225" + propre; return propre;}
+        function discuterWhatsApp(telVendeur, titreProduit) {let numero = nettoyerTelPourWhatsApp(telVendeur); if (!numero) {alert("Le vendeur na pas de numero WhatsApp."); return;} let message = encodeURIComponent("Bonjour, je suis interesse par le produit : " + titreProduit + " sur Frais-CI. Il est encore disponible ?"); ajouterAuJournal("WhatsApp", "Discussion WhatsApp avec " + telVendeur + " pour " + titreProduit); window.open("https://wa.me/" + numero + "?text=" + message, "_blank");}
+        function afficherMobilistes() {let zone = document.getElementById("listeMobilistes"); if (!zone) return; let mobilistes = getUtilisateurs().filter(function (u) {return (u.roles || "").includes("Mobiliste");}); if (!mobilistes.length) {zone.innerHTML = "<div class='card-blanc'><b>Aucun mobiliste en ligne pour le moment.</b></div>"; return;} let html = ""; mobilistes.forEach(function (m, idx) {let locTxt = m.loc ? "<br>Latitude : " + m.loc.lat.toFixed(6) + "<br>Longitude : " + m.loc.lng.toFixed(6) : "<br>Localisation : en attente"; html += "<div class='carte-mobiliste'><p><span class='point-vert'></span> <b>En ligne</b> - " + m.nom + "</p><p style='font-size:13px;line-height:1.6'>Tel : " + (m.tel || "-") + "<br>Ville : " + (m.ville || "-") + "<br>Commune : " + (m.commune || "-") + "<br>Quartier : " + (m.quartier || "-") + "<br>Vehicule : " + (m.typeVehicule || "-") + " - " + (m.marqueVehicule || "-") + "<br>Zone : " + (m.zone || "-") + locTxt + "</p><button class='btn-vert' onclick=\"voirMobiliste(" + idx + ")\">Voir les coordonnees et Commander</button></div>";}); zone.innerHTML = html;}
+        function voirMobiliste(index) {let m = getUtilisateurs().filter(function (u) {return (u.roles || "").includes("Mobiliste");})[index]; if (!m) return; mobilisteActuel = m; let locTxt = m.loc ? "Latitude : " + m.loc.lat.toFixed(6) + "<br>Longitude : " + m.loc.lng.toFixed(6) : "Localisation : non enregistree"; document.getElementById("detailMobiliste").innerHTML = "<p><b>" + m.nom + "</b> <span class='point-vert'></span> En ligne</p><p style='font-size:13px;line-height:1.7'>Nom : " + m.nom + "<br>Telephone : " + (m.tel || "-") + "<br>Email : " + (m.email || "-") + "<br>Ville : " + (m.ville || "-") + "<br>Commune : " + (m.commune || "-") + "<br>Quartier : " + (m.quartier || "-") + "<br>" + locTxt + "<br><br><b>Vehicule :</b><br>Type : " + (m.typeVehicule || "-") + "<br>Marque : " + (m.marqueVehicule || "-") + "<br>Plaque : " + (m.plaque || "-") + "<br>Zone : " + (m.zone || "-") + "</p>"; document.getElementById("fenetreMobiliste").style.display = "flex";}
+        function fermerFenetreMobiliste() {document.getElementById("fenetreMobiliste").style.display = "none";}
+        function whatsappMobilisteActuel() {if (!mobilisteActuel) return; let numero = nettoyerTelPourWhatsApp(mobilisteActuel.tel); let nomConnecte = localStorage.getItem("nomIA") || ""; let msg = encodeURIComponent("Bonjour " + mobilisteActuel.nom + ", cest " + nomConnecte + " sur Frais-CI. Achat termine, possible de venir livrer ?"); window.open("https://wa.me/" + numero + "?text=" + msg, "_blank");}
+        function commanderMobilisteActuel() {if (!mobilisteActuel) return; let nomConnecte = localStorage.getItem("nomIA") || ""; ajouterAuJournal("Commande mobiliste", nomConnecte + " a commande " + mobilisteActuel.nom); alert("Commande : " + mobilisteActuel.nom + " pour la livraison. Ouverture WhatsApp."); whatsappMobilisteActuel(); fermerFenetreMobiliste();}
+        function majLabelUnite() {let unite = getVal("uniteProduit") || "Kilogramme"; let lq = el("labelQuantite"); let lp = el("labelPrix"); if (unite === "Sac") {if (lq) lq.textContent = "Nombre de Sacs"; if (lp) lp.textContent = "Prix par Sac en FCFA";} else {if (lq) lq.textContent = "Nombre de Kilogramme"; if (lp) lp.textContent = "Prix par Kilogramme en FCFA";} calculerTotalPublication();}
+        function calculerTotalPublication() {let q = parseFloat(getVal("quantiteProduit") || "0") || 0; let p = parseFloat(getVal("prixProduit") || "0") || 0; let total = q * p; let box = el("totalPubBox"); if (box) {let unite = getVal("uniteProduit") || "Kilogramme"; box.textContent = "Total : " + total + " FCFA  (" + q + " " + unite + " x " + p + " FCFA)";} return total;}
+        function payerProduit(index) {let p = produitsPublies[index]; if (!p) return; produitAPayer = p; produitAPayerIndex = index; let telVendeur = p.tel || ""; let telSans = telVendeur.replace("+225", "").replace(/\s/g, "").trim(); let telConnecte = localStorage.getItem("telIA") || ""; let type = detecterAppareil(); let nomMagasin = type === "iPhone" ? "iPhone - App Store (Apple)" : type === "Android" ? "Android - Play Store (Google)" : "Ordinateur"; let unite = p.unite || "Kilogramme"; let prixUnit = p.prix || 0; document.getElementById("payProduit").value = p.titre + " - " + prixUnit + " FCFA par " + unite; document.getElementById("payVendeur").value = p.vendeur || "-"; document.getElementById("payTelVendeur").value = telSans; document.getElementById("payStock").value = (p.quantite || 0) + " " + unite + " disponible"; document.getElementById("payQuantite").value = 1; document.getElementById("payQuantite").max = p.quantite || 1; document.getElementById("payTelAcheteur").value = telConnecte || "Non connecte"; document.getElementById("payAppareil").value = nomMagasin; calculerTotalAchat(); document.getElementById("fenetrePaiement").style.display = "flex";}
+        function calculerTotalAchat() {if (!produitAPayer) return 0; let q = parseFloat(getVal("payQuantite") || "0") || 0; let stock = produitAPayer.quantite || 0; if (q < 1) q = 1; if (q > stock) {q = stock; let inp = el("payQuantite"); if (inp) inp.value = q; alert("Stock disponible : " + stock + " seulement.");} let total = q * (produitAPayer.prix || 0); let inpMontant = el("payMontant"); if (inpMontant) inpMontant.value = total + " FCFA"; let btn = el("btnOuvrirWave"); if (btn) btn.textContent = "Ouvrir Wave et Payer " + total + " FCFA a " + (produitAPayer.vendeur || "vendeur") + " pour " + q + " " + (produitAPayer.unite || "Kilogramme"); return total;}
+        function fermerFenetrePaiement() {document.getElementById("fenetrePaiement").style.display = "none";}
+        async function ouvrirWaveAvecNumero() {if (!produitAPayer || produitAPayerIndex < 0) return; let type = detecterAppareil(); let q = parseFloat(getVal("payQuantite") || "0") || 0; if (q < 1) {alert("Mettre combien tu veux acheter."); return;} if (q > produitAPayer.quantite) {alert("Stock insuffisant. Stock : " + produitAPayer.quantite); return;} let total = q * (produitAPayer.prix || 0); ajouterAuJournal("Paiement", "Paiement Wave de " + total + " FCFA a " + produitAPayer.vendeur + " pour " + q + " " + (produitAPayer.unite || "")); commandesHistorique.push({total: total, produit: produitAPayer.titre, vendeur: produitAPayer.vendeur, telVendeur: produitAPayer.tel, quantite: q, unite: produitAPayer.unite || "Kilogramme", date: new Date().toLocaleString(), appareil: type}); localStorage.setItem("commandesFraisCI", JSON.stringify(commandesHistorique)); let reste = produitAPayer.quantite - q; await majStockSupabase(produitAPayer, reste); if (reste <= 0) {produitsPublies.splice(produitAPayerIndex, 1); alert("Tu as tout pris. Le produit disparait pour tout le monde, stock termine.");} else {produitsPublies[produitAPayerIndex].quantite = reste; produitsPublies[produitAPayerIndex].total = reste * produitAPayer.prix; alert("Paiement de " + total + " FCFA. Il reste " + reste + " " + (produitAPayer.unite || "") + " sur le produit.");} localStorage.setItem("produitsFraisCI", JSON.stringify(produitsPublies)); afficherProduits(); fermerFenetrePaiement(); if (type === "iPhone") window.location.href = "https://apps.apple.com/app/wave/id1473061830"; else if (type === "Android") window.location.href = "https://play.google.com/store/apps/details?id=com.wavepersonal"; else {let c = confirm("Ordinateur : OK = App Store, Annuler = Play Store ?"); if (c) window.location.href = "https://apps.apple.com/app/wave/id1473061830"; else window.location.href = "https://play.google.com/store/apps/details?id=com.wavepersonal";} }
+        async function supprimerProduit(index) {let p = produitsPublies[index]; if (!p) return; let nomConnecte = localStorage.getItem("nomIA") || ""; let telConnecte = localStorage.getItem("telIA") || ""; if (p.vendeur !== nomConnecte && p.tel !== telConnecte) {alert("Suppression impossible. Seul " + p.vendeur + " qui a publie peut supprimer."); return;} if (!confirm("Supprimer le produit : " + p.titre + " ?")) return; await supprimerSurSupabase(p); produitsPublies.splice(index, 1); localStorage.setItem("produitsFraisCI", JSON.stringify(produitsPublies)); ajouterAuJournal("Suppression", nomConnecte + " a supprime " + p.titre); alert("Produit supprime."); afficherProduits();}
+        let progression = 0; let intervalChargement = setInterval(function () {progression += 2; if (progression > 100) progression = 100; let b = document.getElementById("barreRemplissage"); let pct = document.getElementById("pourcent"); if (b) b.style.width = progression + "%"; if (pct) pct.textContent = progression + "%"; if (progression >= 100) {clearInterval(intervalChargement); setTimeout(function () {let s = document.getElementById("splash"); if (s) s.style.display = "none"; demarrerApresChargement();}, 300);} }, 30);
+        function el(id) {return document.getElementById(id);} function getVal(id) {let e = el(id); return e ? e.value.trim() : "";} function setText(id, t) {let e = el(id); if (e) e.textContent = t;}
+        function initialiserVide() {if (!localStorage.getItem("produitsFraisCI")) localStorage.setItem("produitsFraisCI", "[]"); if (!localStorage.getItem("journalAppFraisCI")) localStorage.setItem("journalAppFraisCI", "[]"); if (!localStorage.getItem("panierFraisCI")) localStorage.setItem("panierFraisCI", "[]"); if (!localStorage.getItem("commandesFraisCI")) localStorage.setItem("commandesFraisCI", "[]"); if (!localStorage.getItem("historiqueIdolAI")) localStorage.setItem("historiqueIdolAI", "[]"); if (!localStorage.getItem("panierTotalFraisCI")) localStorage.setItem("panierTotalFraisCI", "0"); if (!localStorage.getItem("utilisateursFraisCI")) localStorage.setItem("utilisateursFraisCI", "[]");}
+        initialiserVide();
+        let locInscription = null, locPublication = null, photoProfilData = "", photoProduitData = "";
+        let panierTotal = parseInt(localStorage.getItem("panierTotalFraisCI") || "0") || 0;
+        let produitsPublies = []; try {produitsPublies = JSON.parse(localStorage.getItem("produitsFraisCI") || "[]") || [];} catch (e) {produitsPublies = [];}
+        let panierItems = []; try {panierItems = JSON.parse(localStorage.getItem("panierFraisCI") || "[]") || [];} catch (e) {panierItems = [];}
+        let commandesHistorique = []; try {commandesHistorique = JSON.parse(localStorage.getItem("commandesFraisCI") || "[]") || [];} catch (e) {commandesHistorique = [];}
+        let historiqueIdolAI = []; try {historiqueIdolAI = JSON.parse(localStorage.getItem("historiqueIdolAI") || "[]") || [];} catch (e) {historiqueIdolAI = [];}
+        let journalApp = []; try {journalApp = JSON.parse(localStorage.getItem("journalAppFraisCI") || "[]") || [];} catch (e) {journalApp = [];}
+        function getUtilisateurs() {try {return JSON.parse(localStorage.getItem("utilisateursFraisCI") || "[]") || [];} catch (e) {return [];} }
+        function sauvegarderUtilisateur(u) {let l = getUtilisateurs(); let ex = l.find(function (x) {return x.email.toLowerCase() === u.email.toLowerCase() && x.tel === u.tel;}); if (!ex) {l.push(u); localStorage.setItem("utilisateursFraisCI", JSON.stringify(l));} else {ex.typeVehicule = u.typeVehicule || ex.typeVehicule; ex.marqueVehicule = u.marqueVehicule || ex.marqueVehicule; ex.plaque = u.plaque || ex.plaque; ex.zone = u.zone || ex.zone; ex.loc = u.loc || ex.loc; ex.roles = u.roles; localStorage.setItem("utilisateursFraisCI", JSON.stringify(l));} }
+        function appliquerPhotoProfil(input) {if (!input.files || !input.files[0]) return; let r = new FileReader(); r.onload = function (e) {photoProfilData = e.target.result; let img = el("photoProfilRond"); let ph = el("photoPlaceholder"); if (img) {img.src = photoProfilData; img.style.display = "block";} if (ph) ph.style.display = "none";}; r.readAsDataURL(input.files[0]);}
+        function appliquerPhotoProduit(input) {if (!input.files || !input.files[0]) return; let r = new FileReader(); r.onload = function (e) {photoProduitData = e.target.result; let img = el("photoProduitRond"); let ph = el("photoProduitPlaceholder"); if (img) {img.src = photoProduitData; img.style.display = "block";} if (ph) ph.style.display = "none";}; r.readAsDataURL(input.files[0]);}
+        function getRolesChoisis() {let roles = []; if (el("chkAcheteur") && el("chkAcheteur").checked) roles.push("Acheteur"); if (el("chkVendeur") && el("chkVendeur").checked) roles.push("Vendeur"); if (el("chkMobiliste") && el("chkMobiliste").checked) roles.push("Mobiliste"); return roles;}
+        if (el("chkMobiliste")) el("chkMobiliste").addEventListener("change", function () {let c = el("champsMobiliste"); if (c) c.style.display = this.checked ? "block" : "none";});
+        function demanderLocalisation(onSuccess) {if (!navigator.geolocation) {alert("Le telephone ne supporte pas la localisation."); return;} navigator.geolocation.getCurrentPosition(function (pos) {let loc = {lat: pos.coords.latitude, lng: pos.coords.longitude, precision: Math.round(pos.coords.accuracy || 0), date: new Date().toLocaleString()}; onSuccess(loc);}, function () {alert("Localisation refusee.");}, {enableHighAccuracy: true, timeout: 10000, maximumAge: 0});}
+        function utiliserLocalisationInscription() {let box = el("locInsBox"); if (box) {box.style.display = "block"; box.innerHTML = "Recherche...";} demanderLocalisation(function (loc) {locInscription = loc; if (el("latIns")) el("latIns").value = loc.lat.toFixed(6); if (el("lngIns")) el("lngIns").value = loc.lng.toFixed(6); if (box) box.innerHTML = "Localisation trouvee : " + loc.lat.toFixed(6) + ", " + loc.lng.toFixed(6); let vs = el("insVille"); if (vs && !vs.value && loc.lat > 5.2 && loc.lat < 5.6 && loc.lng > -4.2 && loc.lng < -3.8) {vs.value = "Abidjan"; majCommunes();} ajouterAuJournal("Localisation inscription", "Position : " + loc.lat.toFixed(6) + ", " + loc.lng.toFixed(6));});}
+        function utiliserLocalisationPublication() {let box = el("locPubBox"); if (box) {box.style.display = "block"; box.innerHTML = "Recherche...";} demanderLocalisation(function (loc) {locPublication = loc; if (el("latPub")) el("latPub").value = loc.lat.toFixed(6); if (el("lngPub")) el("lngPub").value = loc.lng.toFixed(6); if (box) box.innerHTML = "Localisation : " + loc.lat.toFixed(6) + ", " + loc.lng.toFixed(6);});}
+        function ajouterAuJournal(a, d) {try {journalApp.push({action: a, detail: d, date: new Date().toLocaleString()}); if (journalApp.length > 200) journalApp.shift(); localStorage.setItem("journalAppFraisCI", JSON.stringify(journalApp)); mettreAJourNotifs();} catch (e) { } }
+        function mettreAJourNotifs() {let n = el("listeNotifs"); if (!n) return; if (!journalApp.length) {n.innerHTML = "<p>Aucune notification.</p>"; return;} let h = ""; journalApp.slice(-20).reverse().forEach(function (j) {h += "<p><b>" + j.action + "</b> : " + j.detail + "<br><small>" + j.date + "</small></p><hr>";}); n.innerHTML = h;}
+        const VILLES_201 = ["Abidjan", "Yamoussoukro", "Bouake", "Daloa", "Korhogo", "San-Pedro", "Man", "Gagnoa", "Divo", "Abengourou", "Grand-Bassam", "Soubre", "Agboville", "Bondoukou", "Odienne", "Ferkessedougou", "Seguela", "Touba", "Dimbokro", "Adzope", "Aboisso", "Adiake", "Agnibilekrou", "Akoupe", "Alepe", "Anyama", "Arrah", "Azaguie", "Bangolo", "Beoumi", "Bettie", "Biankouma", "Bingerville", "Bocanda", "Bonon", "Bongouanou", "Bouna", "Boundiali", "Buyo", "Dabakala", "Dabou", "Danane", "Daoukro", "Didievi", "Dikodougou", "Djekanou", "Duekoue", "Facobly", "Fresco", "Gabiadji", "Grand-Lahou", "Gueyo", "Guiglo", "Guitry", "Issia", "Jacqueville", "Katiola", "Kong", "Kounahiri", "Koun-Fao", "Kouassi-Kouassikro", "Kouto", "Lakota", "M’Bahiakro", "M’Batto", "Madinani", "Mankono", "M’Bengue", "Meagui", "Minignan", "Nassian", "N’Douci", "Niakaramadougou", "Ouangolodougou", "Oume", "Ouragahio", "Prikro", "Sakassou", "Samango", "Sandegue", "Sassandra", "Sikensi", "Sinematiali", "Sinfra", "Songon", "Tabou", "Tai", "Tanda", "Tengrela", "Tiapoum", "Tiassale", "Tiebissou", "Tiemelekro", "Toulepleu", "Transua", "Vavoua", "Yakasse-Attobrou", "Zouan-Hounien", "Zoukougbeu", "Zuenoula", "Ahouaty", "Ananda", "Angoda", "Anoumaba", "Apouesse", "Assinie", "Bediala", "Blolequin", "Brobo", "Cechi", "Dianra", "Djebonoua", "Doropo", "Dualla", "Gbon", "Gohitafla", "Gonate", "Gouekan", "Hire", "Irobo", "Kani", "Kaniasso", "Katiali", "Kongasso", "Koro", "Kouibly", "Kouassi-Datekro", "Logouale", "Mahapleu", "Marabadiassa", "N’Guessankro", "Niele", "Ouelessebougou", "Papanou", "Sahoua", "Toumodi", "Bouaflé", "Sipilou", "Tibeita", "Zaguieta", "N’Douffoukankro", "Kpouebo", "Kokumbo", "Becedi-Brignan", "Ayame", "Mafere", "Adaou", "Adjouan", "Lopou", "Orbaff", "Toupah", "Nahio", "Tapeguia", "Bogedia", "Iboguhe", "Grabo", "Dapo-Iboke", "Djouroutou", "Olodio", "Dakpadou", "Grihiri", "Lobakuya", "Medon", "Bedy-Goazon", "Kaade", "Nizahon", "Zagne", "Bagohouo", "Gbapleu", "Guezon", "Semien", "Fronan", "Timbe", "Ettrokro", "N’Gattakro", "Ouelle", "Ande", "Amanvi", "Diamba", "Tchedio", "Yorobodi", "Tehini", "Bouko", "Baya", "Ganaoni", "Kassere", "Siempurgo", "Bilimono", "Nafana", "Sikolo", "Daleu", "Gbonne", "Kouan-Houle", "Seileu", "Gbolouville", "Morokro", "Taabo", "Lomokankro", "Molonou", "Yakpabo-Sakassou", "Bazre", "Kononfla", "Kouetinfla", "Danon", "Dania", "Seitifla", "Ketro-Bassam", "Djibe", "Goudouko", "Niambezaria", "Zikisso", "Diegonefla", "Guepahouo", "Tonla", "Zaddi", "Etueboue", "Melekoukro", "Attoutou", "Adesse"];
+        const COMMUNES_PAR_VILLE = {"Abidjan": ["Abobo", "Adjame", "Attecoube", "Cocody", "Koumassi", "Marcory", "Plateau", "Port-Bouet", "Treichville", "Yopougon", "Bingerville", "Songon", "Anyama"], "Yamoussoukro": ["Yamoussoukro Centre", "Attiegou", "Morofe", "Kossou", "Lolobo", "Didievi"], "Bouake": ["Bouake Centre", "Air France", "Nimbo", "Koko", "Ahougnansou", "Brobo", "Djebonoua"], "Daloa": ["Daloa Centre", "Gbokora", "Lobia", "Orly", "Gonate", "Zoukougbeu", "Vavoua"], "Korhogo": ["Korhogo Centre", "Koko", "Soba", "Niofoin", "M’Bengue", "Sinematiali"], "San-Pedro": ["San-Pedro Centre", "Balmer", "Bardo", "Gabiadji", "Doba", "Grand-Bereby"], "Man": ["Man Centre", "Dioulabougou", "Libreville", "Logouale", "Biankouma", "Sipilou"], "Gagnoa": ["Gagnoa Centre", "Dioulabougou", "Garage", "Ouragahio", "Guiberoua", "Oume"], "Divo": ["Divo Centre", "Dialogue", "Bada", "Hire", "Lakota", "Guitry"], "Abengourou": ["Abengourou Centre", "Agou", "Comoe", "Agnibilekrou", "Bettie", "Tanda"], "Grand-Bassam": ["Grand-Bassam Centre", "Moossou", "Phare", "Bongo", "Bonoua"], "Soubre": ["Soubre Centre", "Yabayo", "Meagui", "Buyo", "Grand-Zattry", "Liliyo"], "Agboville": ["Agboville Centre", "Artisanal", "Azaguie", "Sikensi", "Tiassale", "Taabo"], "Bondoukou": ["Bondoukou Centre", "Zanzan", "Tanda", "Sandegue", "Transua", "Nassian"], "Odienne": ["Odienne Centre", "Dioulabougou", "Madina", "Kaniasso", "Minignan", "Gbeleban"], "Ferkessedougou": ["Ferkessedougou Centre", "Gare", "Kong", "Ouangolodougou", "Nielle", "Dikodougou"], "Seguela": ["Seguela Centre", "Dioulabougou", "Kani", "Mankono", "Worodougou", "Bobi"], "Touba": ["Touba Centre", "Dioulabougou", "Ouaninou", "Koro", "Biankouma", "Gouekan"], "Dimbokro": ["Dimbokro Centre", "Cite", "Bocanda", "Kouassi-Kouassikro", "M’Bahiakro"], "Prikro": ["Prikro Centre", "Prikro Commune", "Ananda", "Famienkro", "Koffi-Amonkro", "Nafana"], "Adzope": ["Adzope Centre", "Agou", "Yakasse-Attobrou", "Akoupe", "Alepe", "Becedi-Brignan"], "Aboisso": ["Aboisso Centre", "Ayame", "Mafere", "Adaou", "Adjouan", "Tiapoum"], "Grand-Lahou": ["Grand-Lahou Centre", "Ahouaty", "Bacanda", "Lahou-Kpanda", "Toukouzou"], "Dabou": ["Dabou Centre", "Lopou", "Orbaff", "Toupah", "Sikensi"], "Issia": ["Issia Centre", "Nahio", "Tapeguia", "Bogedia", "Iboguhe"], "Tabou": ["Tabou Centre", "Grabo", "Dapo-Iboke", "Djouroutou", "Olodio"], "Sassandra": ["Sassandra Centre", "Dakpadou", "Grihiri", "Lobakuya", "Medon"], "Guiglo": ["Guiglo Centre", "Bedy-Goazon", "Kaade", "Nizahon", "Zagne"], "Duekoue": ["Duekoue Centre", "Bagohouo", "Gbapleu", "Guezon", "Semien"], "Katiola": ["Katiola Centre", "Fronan", "Niakaramadougou", "Timbe", "Dabakala"], "Daoukro": ["Daoukro Centre", "Ananda", "Ettrokro", "N’Gattakro", "Ouelle"], "Bongouanou": ["Bongouanou Centre", "Ande", "Arrah", "M’Batto", "Bocanda"], "Tanda": ["Tanda Centre", "Amanvi", "Diamba", "Tchedio", "Yorobodi"], "Bouna": ["Bouna Centre", "Bouna Commune", "Doropo", "Nassian", "Tehini", "Bouko"], "Boundiali": ["Boundiali Centre", "Baya", "Ganaoni", "Kassere", "Siempurgo"], "Kong": ["Kong Centre", "Bilimono", "Nafana", "Sikolo", "Tengrela"], "Danane": ["Danane Centre", "Daleu", "Gbonne", "Kouan-Houle", "Seileu"], "Tiassale": ["Tiassale Centre", "Gbolouville", "Morokro", "N’Douci", "Taabo"], "Tiebissou": ["Tiebissou Centre", "Lomokankro", "Molonou", "Yakpabo-Sakassou"], "Toumodi": ["Toumodi Centre", "Angoda", "Kpouebo", "Djekanou", "Kokumbo"], "Sinfra": ["Sinfra Centre", "Bazre", "Kononfla", "Kouetinfla"], "Vavoua": ["Vavoua Centre", "Danon", "Dania", "Seitifla", "Ketro-Bassam"], "Zuenoula": ["Zuenoula Centre", "Bouafle", "Gohitafla", "Iriefla", "Zanzra"], "Bouaflé": ["Bouaflé Centre", "Bonon", "N’Douffoukankro", "Zaguieta", "Tibeita"], "Lakota": ["Lakota Centre", "Djibe", "Goudouko", "Niambezaria", "Zikisso"], "Oume": ["Oume Centre", "Diegonefla", "Guepahouo", "Tonla", "Zaddi"], "Adiake": ["Adiake Centre", "Assinie", "Etueboue", "Aboisso", "Melekoukro"], "Jacqueville": ["Jacqueville Centre", "Attoutou", "Adesse", "Ahouaty", "Grand-Jacques"]};
+        function remplirVilles() {let selIns = el("insVille"); let selPub = el("villeProduit"); let villes = [...new Set(VILLES_201)].sort();[selIns, selPub].forEach(function (sel) {if (!sel) return; let actuelle = sel.value; sel.innerHTML = '<option value="">Choisir la ville (' + villes.length + ' villes)</option>'; villes.forEach(function (v) {let o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o);}); if (actuelle) sel.value = actuelle;});}
+        function getCommunesPourVille(ville) {if (COMMUNES_PAR_VILLE[ville]) return COMMUNES_PAR_VILLE[ville]; return [ville + " Centre", ville + " Commune", ville + " Nord", ville + " Sud"];}
+        function majCommunes() {let ville = getVal("insVille"); let sel = el("insCommune"); if (!sel) return; sel.innerHTML = '<option value="">Choisir la commune</option>'; if (!ville) return; getCommunesPourVille(ville).forEach(function (c) {let o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o);});}
+        function majCommunesProduit() {let ville = getVal("villeProduit"); let sel = el("communeProduit"); if (!sel) return; sel.innerHTML = '<option value="">Choisir la commune</option>'; if (!ville) return; getCommunesPourVille(ville).forEach(function (c) {let o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o);});}
+        function mettreAJourVisibiliteConnexion() {let connecte = localStorage.getItem("connecteFraisCI") === "oui"; let header = el("headerPrincipal"); if (header) {if (connecte) header.classList.remove("cache-avant-connexion"); else header.classList.add("cache-avant-connexion");} let top = el("topNav"); if (top) {if (connecte) top.classList.remove("cache-avant-connexion"); else top.classList.add("cache-avant-connexion");} let agent = el("agentIdolAI"); if (agent) {if (connecte) agent.classList.remove("cache-avant-connexion"); else agent.classList.add("cache-avant-connexion");} let photo = localStorage.getItem("photoProfil"); let ph = el("photoHeader"); let pv = el("photoHeaderVide"); if (connecte && photo && ph) {ph.src = photo; ph.style.display = "block"; if (pv) pv.style.display = "none";} else if (ph) {ph.style.display = "none"; if (pv) pv.style.display = "flex";} let nomProfil = el("nomSousProfil"); if (nomProfil) nomProfil.textContent = connecte ? (localStorage.getItem("nomIA") || "Profil") : "Profil"; if (el("statutSupabase")) el("statutSupabase").innerHTML = SUPABASE_OK ? "<b>Connecte a Supabase : produits de toute la Cote d'Ivoire visibles pour tout le monde.</b>" : "<b>Mode local : mets les cles Supabase en haut du code pour que Prikro voie Abidjan sur un autre telephone.</b>";}
+        function showPage(id) {document.querySelectorAll('.page').forEach(function (p) {p.classList.remove('active')}); let pg = el(id); if (pg) pg.classList.add('active'); if (id === 'pageMobilistes') afficherMobilistes(); mettreAJourVisibiliteConnexion(); window.scrollTo(0, 0);}
+        function retourAccueil() {showPage('pageAccueil');}
+        function basculerAuth(mode) {let ins = el("formInscription"); let con = el("formConnexion"); let bIns = el("btnInscription"); let bCon = el("btnConnexion"); if (!ins || !con) return; if (mode === 'inscription') {ins.style.display = 'block'; con.style.display = 'none'; if (bIns) bIns.classList.add('active'); if (bCon) bCon.classList.remove('active');} else {ins.style.display = 'none'; con.style.display = 'block'; if (bCon) bCon.classList.add('active'); if (bIns) bIns.classList.remove('active');} }
+        async function demarrerApresChargement() {try {remplirVilles(); afficherProfil(); if (SUPABASE_OK) {await chargerProduitsSupabase();} afficherProduits(); afficherMobilistes(); mettreAJourNotifs(); mettreAJourVisibiliteConnexion(); if (!verifierSession()) {showPage('pageAuth'); basculerAuth('inscription');} } catch (e) {showPage('pageAuth');} }
+        function verifierSession() {let derniere = parseInt(localStorage.getItem("derniereVisite") || "0") || 0; let maintenant = Date.now(); let septJours = 7 * 24 * 60 * 60 * 1000; let estConnecte = localStorage.getItem("connecteFraisCI") === "oui"; if (estConnecte && derniere && (maintenant - derniere) > septJours) {localStorage.setItem("connecteFraisCI", "non"); mettreAJourVisibiliteConnexion(); alert("Plus dune semaine sans visite. Reconnecter."); showPage('pageAuth'); basculerAuth('connexion'); return false;} if (estConnecte) {localStorage.setItem("derniereVisite", maintenant.toString()); showPage('pageAccueil'); return true;} return false;}
+        function creerCompte() {let btn = el("btnCreerCompte"); if (btn) {btn.disabled = true; btn.textContent = "En cours...";} try {let nom = getVal("nomIns"); let email = getVal("emailIns"); let tel = getVal("telIns"); let ville = getVal("insVille"); let commune = getVal("insCommune"); let quartier = getVal("insQuartier"); if (!nom || !email || !tel || !ville || !commune || !quartier) {alert("Remplir tous les champs."); return;} if (!locInscription) {alert("Localisation obligatoire."); return;} let roles = getRolesChoisis(); if (!roles.length) {alert("Cocher au moins un role."); return;} let typeVehicule = ""; let marqueVehicule = ""; let plaque = ""; let permis = ""; let zone = ""; if (el("chkMobiliste") && el("chkMobiliste").checked) {typeVehicule = getVal("typeVehicule"); marqueVehicule = getVal("motoMobiliste"); plaque = getVal("plaqueMobiliste"); permis = getVal("permisMobiliste"); zone = getVal("zoneMobiliste"); if (!typeVehicule || !marqueVehicule || !plaque || !permis) {alert("Mobiliste : choisir le type de vehicule, la marque, la plaque et le permis."); return;} localStorage.setItem("typeVehiculeIA", typeVehicule); localStorage.setItem("motoIA", marqueVehicule); localStorage.setItem("plaqueIA", plaque); localStorage.setItem("permisIA", permis); localStorage.setItem("zoneIA", zone);} let telComplet = "+225 " + tel; sauvegarderUtilisateur({nom: nom, email: email.toLowerCase(), tel: telComplet, telSansEspace: tel, ville: ville, commune: commune, quartier: quartier, roles: roles.join(", "), typeVehicule: typeVehicule, marqueVehicule: marqueVehicule, plaque: plaque, permis: permis, zone: zone, loc: locInscription, date: new Date().toLocaleString()}); localStorage.setItem("nomIA", nom); localStorage.setItem("emailIA", email); localStorage.setItem("telIA", telComplet); localStorage.setItem("villeIA", ville); localStorage.setItem("communeIA", commune); localStorage.setItem("quartierIA", quartier); localStorage.setItem("rolesIA", roles.join(", ")); localStorage.setItem("locUser", JSON.stringify(locInscription)); if (photoProfilData) localStorage.setItem("photoProfil", photoProfilData); localStorage.setItem("connecteFraisCI", "oui"); localStorage.setItem("derniereVisite", Date.now().toString()); ajouterAuJournal("Inscription", nom + " sest inscrit"); alert("Bienvenue " + nom + " !"); afficherProfil(); afficherProduits(); afficherMobilistes(); mettreAJourVisibiliteConnexion(); showPage('pageAccueil');} finally {if (btn) {btn.disabled = false; btn.textContent = "Creer un compte";} } }
+        function seConnecter() {let btn = el("btnSeConnecter"); if (btn) {btn.disabled = true; btn.textContent = "Verification...";} try {let email = getVal("emailCon").toLowerCase(); let tel = getVal("telCon"); if (!email || !tel) {alert("Mettre Email et Numero."); return;} let telComplet = "+225 " + tel; let utilisateurs = getUtilisateurs(); let trouve = utilisateurs.find(function (u) {return (u.email || "").toLowerCase() === email && (u.tel === telComplet || u.tel === tel || u.telSansEspace === tel);}); if (!trouve) {alert("Non connecte, sinscrire."); basculerAuth('inscription'); if (el("emailIns")) el("emailIns").value = email; if (el("telIns")) el("telIns").value = tel; return;} localStorage.setItem("nomIA", trouve.nom); localStorage.setItem("emailIA", trouve.email); localStorage.setItem("telIA", trouve.tel); localStorage.setItem("villeIA", trouve.ville || ""); localStorage.setItem("communeIA", trouve.commune || ""); localStorage.setItem("quartierIA", trouve.quartier || ""); localStorage.setItem("rolesIA", trouve.roles || ""); if (trouve.typeVehicule) localStorage.setItem("typeVehiculeIA", trouve.typeVehicule); localStorage.setItem("connecteFraisCI", "oui"); localStorage.setItem("derniereVisite", Date.now().toString()); alert("Bienvenue " + trouve.nom + ", connecte !"); afficherProfil(); afficherProduits(); afficherMobilistes(); mettreAJourVisibiliteConnexion(); showPage('pageAccueil');} finally {if (btn) {btn.disabled = false; btn.textContent = "Se connecter";} } }
+        function seDeconnecter() {ajouterAuJournal("Deconnexion", "Utilisateur sest deconnecte"); localStorage.setItem("connecteFraisCI", "non"); fermerProfil(); mettreAJourVisibiliteConnexion(); showPage('pageAuth'); basculerAuth('connexion');}
+        function ouvrirProfil() {afficherProfil(); let f = el("fenetreProfil"); if (f) f.style.display = "flex";}
+        function fermerProfil() {let f = el("fenetreProfil"); if (f) f.style.display = "none";}
+        function afficherProfil() {setText("profilNom", "Nom : " + (localStorage.getItem("nomIA") || "-")); setText("profilEmail", "Email : " + (localStorage.getItem("emailIA") || "-")); setText("profilTel", "Tel : " + (localStorage.getItem("telIA") || "-")); setText("profilRole", "Role : " + (localStorage.getItem("rolesIA") || "-")); setText("profilVille", "Ville : " + (localStorage.getItem("villeIA") || "-")); setText("profilCommune", "Commune : " + (localStorage.getItem("communeIA") || "-")); setText("profilQuartier", "Quartier : " + (localStorage.getItem("quartierIA") || "-")); let locStr = localStorage.getItem("locUser"); try {setText("profilLoc", "Localisation : " + (locStr ? JSON.parse(locStr).lat.toFixed(6) + ", " + JSON.parse(locStr).lng.toFixed(6) : "Non enregistree"));} catch (e) { } let photo = localStorage.getItem("photoProfil"); let img2 = el("photoProfilDansFenetre"); if (photo && img2) {img2.src = photo; img2.style.display = "block";} let pv = el("profilVehicule"); if (pv) {if ((localStorage.getItem("rolesIA") || "").includes("Mobiliste")) {pv.style.display = "block"; pv.textContent = "Vehicule : " + (localStorage.getItem("typeVehiculeIA") || "-") + " - " + (localStorage.getItem("motoIA") || "-") + " | Plaque : " + (localStorage.getItem("plaqueIA") || "-");} else pv.style.display = "none";} }
+        async function publierCommande() {let btn = el("btnPublier"); if (btn) {btn.disabled = true; btn.textContent = "Publication...";} try {let titre = getVal("titreProduit"); let unite = getVal("uniteProduit") || "Kilogramme"; let quantite = parseFloat(getVal("quantiteProduit") || "0") || 0; let prix = parseFloat(getVal("prixProduit") || "0") || 0; let desc = getVal("descProduit"); let villePub = getVal("villeProduit"); let communePub = getVal("communeProduit"); if (!titre || !quantite || !prix) {alert("Mettre le nom, le nombre et le prix."); return;} if (!villePub || !communePub) {alert("Choisir la ville et la commune."); return;} if (!locPublication) {alert("Localisation obligatoire."); return;} let deja = produitsPublies.find(function (p) {return p.titre.toLowerCase() === titre.toLowerCase();}); if (deja) {alert("Ce produit est deja publie."); return;} let total = quantite * prix; let nouveau = {titre: titre, unite: unite, quantite: quantite, prix: prix, total: total, ville: villePub, commune: communePub, quartier: localStorage.getItem("quartierIA") || "-", vendeur: localStorage.getItem("nomIA") || "Vendeur", tel: localStorage.getItem("telIA") || "-", desc: desc, loc: locPublication, photo: photoProduitData, date: new Date().toLocaleString()}; let idSupa = await publierSurSupabase(nouveau); if (idSupa) nouveau.idSupabase = idSupa; produitsPublies.push(nouveau); localStorage.setItem("produitsFraisCI", JSON.stringify(produitsPublies)); ajouterAuJournal("Publication", titre + " publie : " + quantite + " " + unite + " x " + prix + " = " + total + " FCFA a " + villePub + " " + communePub); if (el("titreProduit")) el("titreProduit").value = ""; if (el("prixProduit")) el("prixProduit").value = ""; if (el("quantiteProduit")) el("quantiteProduit").value = ""; if (el("descProduit")) el("descProduit").value = ""; let tb = el("totalPubBox"); if (tb) tb.textContent = "Total : 0 FCFA"; locPublication = null; photoProduitData = ""; let pp = el("photoProduitRond"); if (pp) pp.style.display = "none"; let pph = el("photoProduitPlaceholder"); if (pph) pph.style.display = "flex"; alert("Produit publie ! Total : " + total + " FCFA. Tout le monde va voir le produit, meme a Prikro, meme sur un autre telephone."); afficherProduits(); showPage('pageAccueil');} finally {if (btn) {btn.disabled = false; btn.textContent = "Publier";} } }
+        function afficherProduits() {let liste = el("listeArticles"); if (!liste) return; let totalStock = 0; produitsPublies.forEach(function (p) {totalStock += parseFloat(p.quantite || 0) || 0;}); let nomConnecte = localStorage.getItem("nomIA") || ""; let telConnecte = localStorage.getItem("telIA") || ""; let html = ""; if (!produitsPublies.length) {html = "<div class='card-blanc'><b>Aucun produit pour le moment.</b><br>Publier en premier.</div>";} else {produitsPublies.forEach(function (p, index) {let photo = p.photo ? '<img class="photo-carre" src="' + p.photo + '">' : '<div class="photo-carre" style="display:flex;align-items:center;justify-content:center;color:#999">Pas de photo</div>'; let locTxt = p.loc ? ("Latitude : " + p.loc.lat.toFixed(6) + "<br>Longitude : " + p.loc.lng.toFixed(6)) : "Localisation : non enregistree"; let estMoi = (p.vendeur === nomConnecte || p.tel === telConnecte); let btnSupprimer = estMoi ? '<button class="btn-supprimer" onclick="supprimerProduit(' + index + ')">Supprimer le produit</button>' : ""; let titreSafe = (p.titre || "").replace(/'/g, ""); let unite = p.unite || "Kilogramme"; html += '<div class="carte-produit">' + photo + '<div class="infos"><b>' + p.titre + '</b><br><span class="prix">' + p.prix + ' FCFA par ' + unite + '</span><br><span class="coord">Vendeur : ' + (p.vendeur || "-") + '<br>Tel : ' + (p.tel || "-") + '<br>Ville : ' + (p.ville || "-") + '<br>Commune : ' + (p.commune || "-") + '<br>Quartier : ' + (p.quartier || "-") + '<br>' + locTxt + '<br>Stock : ' + p.quantite + ' ' + unite + '<br>Total : ' + (p.total || (p.quantite * p.prix)) + ' FCFA<br>Date : ' + (p.date || "-") + '<br>' + (p.desc || "") + '</span><br><button class="btn-vert" style="margin-top:8px" onclick="payerProduit(' + index + ')">Payer</button><button class="btn-whatsapp" style="margin-top:6px" onclick="discuterWhatsApp(\'' + (p.tel || "") + '\', \'' + titreSafe + '\')">Discuter sur WhatsApp</button>' + btnSupprimer + '</div></div>';});} liste.innerHTML = html; setText("totalProduits", String(produitsPublies.length)); setText("stockRestant", String(totalStock)); setText("totalCommandesAccueil", String(commandesHistorique.length + produitsPublies.length)); setText("totalPanierAccueil", panierTotal + " FCFA"); setText("totalCommandes", String(commandesHistorique.length + produitsPublies.length)); setText("totalPanier", String(panierTotal)); let nbPanier = el("nombrePanier"); if (nbPanier) nbPanier.textContent = String(panierItems.length);}
+        function filtrerCat(cat) {ajouterAuJournal("Filtre", "Filtre : " + cat); alert("Categorie : " + cat);}
+        function rechercher(val) {if (!val) {afficherProduits(); return;} let liste = el("listeArticles"); let bas = val.toLowerCase(); let filtres = produitsPublies.filter(function (p) {return (p.titre || "").toLowerCase().includes(bas) || (p.vendeur || "").toLowerCase().includes(bas) || (p.ville || "").toLowerCase().includes(bas) || (p.commune || "").toLowerCase().includes(bas);}); if (!filtres.length) {liste.innerHTML = "<div class='card-blanc'><b>Aucun produit pour : " + val + "</b></div>"; return;} let sauve = produitsPublies; produitsPublies = filtres; afficherProduits(); produitsPublies = sauve;}
+        function ouvrirChat() {let c = el("chatIdolAI"); if (c) c.style.display = "block"; afficherHistoriqueIdolAI();}
+        function fermerChat() {let c = el("chatIdolAI"); if (c) c.style.display = "none";}
+        function afficherHistoriqueIdolAI() {let box = el("chatMessages"); if (!box) return; let nom = localStorage.getItem("nomIA") || "Boss"; let roles = localStorage.getItem("rolesIA") || ""; let ville = localStorage.getItem("villeIA") || ""; let bonjour = "Bonjour " + nom + ", cest IdolAI, lassistant de Frais-CI. Profil : " + (roles || "") + (ville ? " a " + ville : "") + ". Que veux-tu ?"; if (!historiqueIdolAI.length) {box.innerHTML = "<div class='msg msg-ai'>" + bonjour + "</div>"; return;} let h = "<div class='msg msg-ai'>" + bonjour + "</div>"; historiqueIdolAI.forEach(function (x) {h += "<div class='msg msg-user'>" + x.question + "</div><div class='msg msg-ai'>" + x.reponse + "</div>";}); box.innerHTML = h; box.scrollTop = box.scrollHeight;}
+        function sauvegarderQuestion(q, r) {try {historiqueIdolAI.push({question: q, reponse: r, date: new Date().toLocaleString()}); localStorage.setItem("historiqueIdolAI", JSON.stringify(historiqueIdolAI));} catch (e) { } }
+        // ===== IDOLAI QUI CONNAIT VRAIMENT LES PRODUITS =====
+        function nettoyerTexte(s) {s = (s || "").toLowerCase(); s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return s;}
+        function trouverProduitsParNom(question) {let q = nettoyerTexte(question); q = q.replace("je veux", "").replace("je veut", "").replace("je cherche", "").replace("je voudrais", "").replace("il y a", "").replace("y a", "").replace("il ya", "").replace("combien de", "").replace("des", "").replace("du", "").replace("de la", "").replace("de", "").replace("un sac", "").replace("sac", "").replace("kg", "").replace("kilogramme", "").replace("produits", "").replace("produit", "").replace("disponible", "").replace("disponibles", "").replace("sont", "").replace("est", "").trim(); if (!q) return null; let trouves = produitsPublies.filter(function (p) {let titre = nettoyerTexte(p.titre || ""); return titre.includes(q) || q.includes(titre);}); return {mot: q, liste: trouves};}
+        function formaterVendeur(p, i) {return (i + 1) + ". Vendeur : " + (p.vendeur || "-") + " | Tel : " + (p.tel || "-") + " | Ville : " + (p.ville || "-") + " | Commune : " + (p.commune || "-") + " | Quartier : " + (p.quartier || "-") + " | Stock : " + p.quantite + " " + (p.unite || "Kilogramme") + " | Prix : " + p.prix + " FCFA par " + (p.unite || "Kilogramme") + " | Total : " + (p.total || (p.quantite * p.prix)) + " FCFA | Date : " + (p.date || "-") + " | Latitude : " + (p.loc ? p.loc.lat.toFixed(6) : "-") + " | Longitude : " + (p.loc ? p.loc.lng.toFixed(6) : "-");}
+        function reponseIdolAI(t, original) {let nom = localStorage.getItem("nomIA") || ""; let roles = localStorage.getItem("rolesIA") || ""; let ville = localStorage.getItem("villeIA") || ""; let commune = localStorage.getItem("communeIA") || ""; let quartier = localStorage.getItem("quartierIA") || ""; let qt = nettoyerTexte(t); if (qt.includes("combien") && (qt.includes("produit") || qt.includes("disponible"))) {if (!produitsPublies.length) return "Il y a 0 produit disponible pour le moment sur Frais-CI. Tu veux etre le premier a publier ? Va sur Vendre."; let noms = produitsPublies.map(function (p) {return p.titre;}).join(", "); return "Il y a " + produitsPublies.length + " produits disponibles sur Frais-CI : " + noms + ". Tu veux lequel ? Dis-moi : Je veux tomates, Je veux banane, Je veux sac de riz.";} if (qt.includes("je veux") || qt.includes("je cherche") || qt.includes("je voudrais") || qt.includes("il y a") || qt.includes("y a") || qt.includes("des tomates") || qt.includes("banane") || qt.includes("riz")) {let res = trouverProduitsParNom(t); if (res && res.mot) {let liste = res.liste; if (!liste.length) {if (!produitsPublies.length) return "Il n'y a pas " + res.mot + " pour le moment, et il y a 0 produit sur Frais-CI. Tu veux publier le premier ?"; let dispo = produitsPublies.map(function (p) {return p.titre + " a " + p.prix + " FCFA par " + (p.unite || "Kilogramme") + " a " + p.ville + " par " + p.vendeur;}).join(" | "); return "Il n'y a pas " + res.mot + " pour le moment sur Frais-CI. Mais voici les produits disponibles : " + dispo + ". Tu veux lequel ?";} let texte = "Oui, il y a " + liste.length + " vendeur" + (liste.length > 1 ? "s" : "") + " pour " + res.mot + " sur Frais-CI : "; liste.forEach(function (p, i) {texte += " " + formaterVendeur(p, i) + " ;";}); texte += " Tu veux acheter combien ? Va sur Accueil, clique sur Payer, mets le nombre, puis Payer avec Wave."; return texte;} } if (produitsPublies.length) {let trouveDirect = produitsPublies.filter(function (p) {return nettoyerTexte(p.titre || "").includes(qt) || qt.includes(nettoyerTexte(p.titre || ""));}); if (trouveDirect.length) {let texte = "Il y a " + trouveDirect.length + " vendeur" + (trouveDirect.length > 1 ? "s" : "") + " pour " + trouveDirect[0].titre + " : "; trouveDirect.forEach(function (p, i) {texte += " " + formaterVendeur(p, i) + " ;";}); return texte;} } if (qt.includes("tu t'appelles") || qt.includes("ton nom") || qt.includes("comment tu") || qt.includes("qui es tu")) {return "Moi cest IdolAI, lassistant intelligent de Frais-CI. Je suis la pour aider a acheter, vendre et livrer. Et toi cest " + (nom || "Boss") + ", cest ca ?";} if (qt.includes("frais-ci") || qt.includes("frais ci")) {return "Frais-CI, cest lapplication pour acheter, vendre et livrer des produits frais en Cote dIvoire. Tu peux publier un produit, payer avec Wave, discuter sur WhatsApp, et commander un mobiliste pour la livraison.";} if (qt.includes("profil")) {if (!nom) return "Profil vide pour le moment. Il faut sinscrire."; return "Profil : " + nom + ", Role : " + roles + ", Ville : " + ville + ", Commune : " + commune + ", Quartier : " + quartier + ".";} if (qt.includes("publier") || qt.includes("vendre") || qt.includes("sac")) {return "Pour publier : Va sur Vendre, choisis Par Sac ou Par Kilogramme, mets le nombre, le prix par Sac ou par Kg, le total se calcule tout seul, puis Ville parmi les 201 villes, Commune de cette ville uniquement, Description, Photo, Localisation, puis Publier.";} if (qt.includes("payer") || qt.includes("wave") || qt.includes("acheter")) {return "Pour acheter : Va sur Accueil, clique sur Payer, mets Tu veux acheter combien ?, le montant se calcule, puis Payer avec Wave. Si tu prends tout, le produit disparait pour tout le monde.";} if (qt.includes("mobiliste") || qt.includes("livreur") || qt.includes("livraison")) {return "Mobiliste, cest le livreur. Va sur Mobiliste, choisis un livreur, clique sur Voir les coordonnees, puis Commander pour la livraison, ou Discuter sur WhatsApp.";} if (qt.includes("inscrire") || qt.includes("inscription") || qt.includes("compte")) {return "Pour sinscrire : Nom complet, Numero de telephone, Email, Ville parmi les 201 villes de Cote dIvoire, Commune de cette ville uniquement, Quartier, Photo, Localisation, puis Creer un compte.";} if (qt.includes("ville") || qt.includes("commune")) {return "Frais-CI a les 201 villes de Cote dIvoire. Choisis une ville, et dans Commune tu vois uniquement les communes de cette ville. Exemple : Prikro donne uniquement les communes de Prikro.";} if (qt.includes("bonjour") || qt.includes("salut") || qt.includes("yo")) {return "Bonjour " + (nom || "Boss") + ", cest IdolAI de Frais-CI. Comment aider ? Tu veux acheter, vendre, ou commander un mobiliste ?";} if (qt.includes("merci")) {return "De rien " + (nom || "Boss") + ", cest mon travail. Tu veux que je taide pour autre chose sur Frais-CI ?";} if (!produitsPublies.length) return "Je suis IdolAI de Frais-CI. Il y a 0 produit pour le moment. Tu veux acheter quoi ? Dis-moi : Je veux tomates, Je veux banane."; let dispo2 = produitsPublies.slice(0, 5).map(function (p) {return p.titre + " a " + p.prix + " FCFA a " + p.ville;}).join(", "); return "Je n'ai pas bien compris. Mais voici les produits disponibles : " + dispo2 + ". Dis-moi : Je veux tomates, ou Combien de produits sont disponibles ?";}
+        async function envoyerChat() {let inp = el("inputChat"); if (!inp) return; let texte = inp.value.trim(); if (!texte) return; let box = el("chatMessages"); if (box) box.innerHTML += "<div class='msg msg-user'>" + texte + "</div>"; inp.value = ""; if (SUPABASE_OK) {await chargerProduitsSupabase();} let rep = reponseIdolAI(texte.toLowerCase(), texte); setTimeout(function () {if (box) {box.innerHTML += "<div class='msg msg-ai'>" + rep + "</div>"; box.scrollTop = box.scrollHeight;} sauvegarderQuestion(texte, rep);}, 300);}
+        if (el("inputChat")) el("inputChat").addEventListener("keypress", function (e) {if (e.key === "Enter") envoyerChat();});
+        remplirVilles();
+        mettreAJourVisibiliteConnexion();
+    </script>
+</body>
+
+</html>
